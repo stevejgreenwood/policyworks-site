@@ -133,4 +133,8 @@ footer .fcities{color:#fff;font-weight:600;font-size:15px;margin:22px 0 0;paddin
 .pcard .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
 .pcard ul.eg{margin:10px 0 0;padding-left:18px}
 .pcard ul.eg li{margin:3px 0}
+/* policy pillar */
+.policy .pgrid{margin-top:18px}
+.policy h3{margin-top:0}
+.since{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
 footer .fcities span{display:block;color:#9fb3d9;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;font-weight:700}
