@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /result/
+Sitemap: https://policyworks.com.au/sitemap.xml
