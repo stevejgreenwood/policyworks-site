@@ -151,3 +151,28 @@ footer .fcities{color:#fff;font-weight:600;font-size:15px;margin:22px 0 0;paddin
 .policy h3{margin-top:0}
 .since{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
 footer .fcities span{display:block;color:#9fb3d9;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;font-weight:700}
+
+
+/* contact: one readable column, avoid a cramped duplicate */
+.contact-grid{grid-template-columns:minmax(0,1fr)}
+.contact-grid > .card{display:none}
+.contact-grid .card{max-width:none}
+
+/* simplified reading */
+main .wrap, main .prose, main .hero p.lead{max-width:68ch}
+main section{padding:64px 0}
+main .hero.pw{padding:80px 0 64px}
+main p{line-height:1.65}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:48px 64px;align-items:start}
+.pair h2{font-size:22px;margin:0 0 10px}
+.pair p{margin:0;color:var(--mut);max-width:36ch}
+.more{margin:36px 0 0}
+.details{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mut);font-size:15px}
+.details .co{color:var(--ink);font-weight:600;margin:0 0 6px}
+.details p{margin:0;line-height:1.6}
+.role{margin-bottom:12px}
+@media (max-width:860px){
+  .pair{grid-template-columns:1fr;gap:36px}
+  main section{padding:48px 0}
+  main .hero.pw{padding:56px 0 44px}
+}
