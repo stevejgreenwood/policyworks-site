@@ -1,0 +1,1584 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "PolicyWorks Pty Ltd",
+    "identifier": "policyworks.com.au"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:a11y-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global WCAG 2.2 Accessibility, Colour Contrast (WCAG + APCA) and ARIA HTML Auditor",
+      "description": "Audit static HTML and ARIA, and calculate WCAG and APCA colour contrast.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/a11y-qa-api",
+        "title": "PolicyWorks Global WCAG 2.2 Accessibility, Colour Contrast (WCAG + APCA) and ARIA HTML Auditor",
+        "version": "1.0.0",
+        "description": "Audit static HTML and ARIA, and calculate WCAG and APCA colour contrast.",
+        "websiteUrl": "https://a11y-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://a11y-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:address-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Address, Postal Code and Courier Label QA",
+      "description": "Check address, postal code and courier label formats.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/address-qa-api",
+        "title": "PolicyWorks Global Address, Postal Code and Courier Label QA",
+        "version": "1.0.0",
+        "description": "Check address, postal code and courier label formats.",
+        "websiteUrl": "https://address-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://address-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:api-contract-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks API Contract",
+      "description": "Static API contract analysis and schema tooling.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/api-contract-api",
+        "title": "PolicyWorks API Contract",
+        "version": "1.0.0",
+        "description": "Static API contract analysis and schema tooling.",
+        "websiteUrl": "https://api-contract-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://api-contract-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:ato-tax-invoice-checker",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks ATO Tax Invoice Checker",
+      "description": "Check Australian tax invoices against ATO requirements, ABN checksum, and GST rules with citations.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/ato-tax-invoice-checker",
+        "title": "PolicyWorks ATO Tax Invoice Checker",
+        "version": "1.1.0",
+        "description": "Check Australian tax invoices against ATO requirements, ABN checksum, and GST rules with citations.",
+        "websiteUrl": "https://ato-invoice.policyworks.com.au/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://ato-invoice.policyworks.com.au/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:auth-lint-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global JWT, JWKS, OAuth 2.1 and OIDC Security Linter",
+      "description": "Lint JWTs, JWKS, OAuth 2.1 and OIDC configuration for security issues.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/auth-lint-api",
+        "title": "PolicyWorks Global JWT, JWKS, OAuth 2.1 and OIDC Security Linter",
+        "version": "1.0.0",
+        "description": "Lint JWTs, JWKS, OAuth 2.1 and OIDC configuration for security issues.",
+        "websiteUrl": "https://auth-lint-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://auth-lint-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:bank-id-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Bank and Payment Identifier Validator",
+      "description": "Validate bank and payment identifier formats and checksums (for example IBAN).",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/bank-id-api",
+        "title": "PolicyWorks Global Bank and Payment Identifier Validator",
+        "version": "1.0.0",
+        "description": "Validate bank and payment identifier formats and checksums (for example IBAN).",
+        "websiteUrl": "https://bank-id-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://bank-id-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:bank-recon-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Bank Recon",
+      "description": "Parse bank statements, screen duplicates and support reconciliation.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/bank-recon-api",
+        "title": "PolicyWorks Bank Recon",
+        "version": "1.0.0",
+        "description": "Parse bank statements, screen duplicates and support reconciliation.",
+        "websiteUrl": "https://bank-recon-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://bank-recon-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:barcode-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global GS1, Retail Barcode and Packaging Label QA",
+      "description": "Check GS1, retail barcode and packaging label structure and check digits.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/barcode-qa-api",
+        "title": "PolicyWorks Global GS1, Retail Barcode and Packaging Label QA",
+        "version": "1.0.0",
+        "description": "Check GS1, retail barcode and packaging label structure and check digits.",
+        "websiteUrl": "https://barcode-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://barcode-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:carbon-calc-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Scope 3 Carbon, Freight, Travel and Cloud/AI Emissions Calculator",
+      "description": "Screening estimates of Scope 3 emissions for freight, travel, cloud/AI and supplier spend.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/carbon-calc-api",
+        "title": "PolicyWorks Global Scope 3 Carbon, Freight, Travel and Cloud/AI Emissions Calculator",
+        "version": "1.0.0",
+        "description": "Screening estimates of Scope 3 emissions for freight, travel, cloud/AI and supplier spend.",
+        "websiteUrl": "https://carbon-calc-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://carbon-calc-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:contract-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Contract QA",
+      "description": "Screen contracts and DPAs, build renewal calendars and draft clauses.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/contract-qa-api",
+        "title": "PolicyWorks Contract QA",
+        "version": "1.0.0",
+        "description": "Screen contracts and DPAs, build renewal calendars and draft clauses.",
+        "websiteUrl": "https://contract-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://contract-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:cron-tz-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Cron, DST, Timezone Overlap and SLA Window",
+      "description": "Cron schedules, daylight saving, timezone overlap and SLA windows.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/cron-tz-api",
+        "title": "PolicyWorks Global Cron, DST, Timezone Overlap and SLA Window",
+        "version": "1.0.0",
+        "description": "Cron schedules, daylight saving, timezone overlap and SLA windows.",
+        "websiteUrl": "https://cron-tz-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://cron-tz-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:data-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global CSV, TSV and JSONL Data Profiler, Schema Inferrer and Drift Detector",
+      "description": "Profile CSV, TSV and JSONL data, infer schemas and detect drift.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/data-qa-api",
+        "title": "PolicyWorks Global CSV, TSV and JSONL Data Profiler, Schema Inferrer and Drift Detector",
+        "version": "1.0.0",
+        "description": "Profile CSV, TSV and JSONL data, infer schemas and detect drift.",
+        "websiteUrl": "https://data-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://data-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:date-replay-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Spreadsheet and CSV Regional Date Ambiguity Replay",
+      "description": "Replay ambiguous spreadsheet dates against US, UK/EU/AU and ISO date rules.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/date-replay-api",
+        "title": "PolicyWorks Spreadsheet and CSV Regional Date Ambiguity Replay",
+        "version": "1.0.0",
+        "description": "Replay ambiguous spreadsheet dates against US, UK/EU/AU and ISO date rules.",
+        "websiteUrl": "https://date-replay-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://date-replay-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:doc-prep-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks LLM Document Prep",
+      "description": "Prepare documents for LLM pipelines.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/doc-prep-api",
+        "title": "PolicyWorks LLM Document Prep",
+        "version": "1.0.0",
+        "description": "Prepare documents for LLM pipelines.",
+        "websiteUrl": "https://doc-prep-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://doc-prep-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:dockerfile-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Dockerfile Supply-Chain Security and Layer Efficiency Linter",
+      "description": "Audit Dockerfiles for root users, unpinned base images, leaked secrets and layer order.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/dockerfile-qa-api",
+        "title": "PolicyWorks Dockerfile Supply-Chain Security and Layer Efficiency Linter",
+        "version": "1.0.0",
+        "description": "Audit Dockerfiles for root users, unpinned base images, leaked secrets and layer order.",
+        "websiteUrl": "https://dockerfile-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://dockerfile-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:domain-intel-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Domain RDAP, Expiry, IDN Homograph and Brand Typosquatting",
+      "description": "Domain RDAP and expiry checks, IDN homograph and brand typosquat screening.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/domain-intel-api",
+        "title": "PolicyWorks Global Domain RDAP, Expiry, IDN Homograph and Brand Typosquatting",
+        "version": "1.0.0",
+        "description": "Domain RDAP and expiry checks, IDN homograph and brand typosquat screening.",
+        "websiteUrl": "https://domain-intel-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://domain-intel-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:edi-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global EDI X12 and UN/EDIFACT Validator, Parser and JSON Mapper",
+      "description": "Validate, parse and map EDI X12 and UN/EDIFACT messages to JSON.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/edi-qa-api",
+        "title": "PolicyWorks Global EDI X12 and UN/EDIFACT Validator, Parser and JSON Mapper",
+        "version": "1.0.0",
+        "description": "Validate, parse and map EDI X12 and UN/EDIFACT messages to JSON.",
+        "websiteUrl": "https://edi-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://edi-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:einvoice-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Peppol E-Invoice Validator",
+      "description": "Validate Peppol invoices against EN 16931 and supported regional e-invoice profiles.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/einvoice-qa-api",
+        "title": "PolicyWorks Peppol E-Invoice Validator",
+        "version": "1.1.0",
+        "description": "Validate Peppol invoices against EN 16931 and supported regional e-invoice profiles.",
+        "websiteUrl": "https://peppol.policyworks.com.au/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://peppol.policyworks.com.au/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:feed-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Feed QA",
+      "description": "Check Google Merchant Center, Amazon and Shopify product feeds.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/feed-qa-api",
+        "title": "PolicyWorks Feed QA",
+        "version": "1.0.0",
+        "description": "Check Google Merchant Center, Amazon and Shopify product feeds.",
+        "websiteUrl": "https://feed-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://feed-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:finance-math-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Financial Math",
+      "description": "Deterministic financial calculations for developers and AI agents.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/finance-math-api",
+        "title": "PolicyWorks Global Financial Math",
+        "version": "1.0.0",
+        "description": "Deterministic financial calculations for developers and AI agents.",
+        "websiteUrl": "https://finance-math-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://finance-math-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:global-invoice-checker",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Invoice Checker",
+      "description": "Deterministic invoice checks for EU and UK VAT, US, Canada, Japan, India and China export invoices.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/global-invoice-checker",
+        "title": "PolicyWorks Global Invoice Checker",
+        "version": "1.0.0",
+        "description": "Deterministic invoice checks for EU and UK VAT, US, Canada, Japan, India and China export invoices.",
+        "websiteUrl": "https://global-invoice-checker.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://global-invoice-checker.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:gpsr-eu-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks EU GPSR Product Safety Listing and Label Completeness QA",
+      "description": "Check EU GPSR product listing, Responsible Person and label completeness.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/gpsr-eu-api",
+        "title": "PolicyWorks EU GPSR Product Safety Listing and Label Completeness QA",
+        "version": "1.0.0",
+        "description": "Check EU GPSR product listing, Responsible Person and label completeness.",
+        "websiteUrl": "https://gpsr-eu-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://gpsr-eu-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:graphql-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks GraphQL SDL Breaking-Change and Query Complexity Linter",
+      "description": "Diff GraphQL schemas for breaking changes and score query complexity and depth.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/graphql-qa-api",
+        "title": "PolicyWorks GraphQL SDL Breaking-Change and Query Complexity Linter",
+        "version": "1.0.0",
+        "description": "Diff GraphQL schemas for breaking changes and score query complexity and depth.",
+        "websiteUrl": "https://graphql-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://graphql-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:gtin-collision-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Marketplace Feed GTIN, EAN, UPC and ISBN Collision Auditor",
+      "description": "Audit marketplace feeds for invalid GTIN check digits and duplicate GTIN-to-SKU mappings.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/gtin-collision-api",
+        "title": "PolicyWorks Marketplace Feed GTIN, EAN, UPC and ISBN Collision Auditor",
+        "version": "1.0.0",
+        "description": "Audit marketplace feeds for invalid GTIN check digits and duplicate GTIN-to-SKU mappings.",
+        "websiteUrl": "https://gtin-collision-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://gtin-collision-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:hs-code-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global HS Code",
+      "description": "HS code lookup and classification support for trade.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/hs-code-api",
+        "title": "PolicyWorks Global HS Code",
+        "version": "1.0.0",
+        "description": "HS code lookup and classification support for trade.",
+        "websiteUrl": "https://hs-code-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://hs-code-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:i18n-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global i18n, ICU MessageFormat, Pluralisation and Localisation QA",
+      "description": "Audit translation bundles, ICU MessageFormat and locale tags.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/i18n-qa-api",
+        "title": "PolicyWorks Global i18n, ICU MessageFormat, Pluralisation and Localisation QA",
+        "version": "1.0.0",
+        "description": "Audit translation bundles, ICU MessageFormat and locale tags.",
+        "websiteUrl": "https://i18n-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://i18n-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:incoterms-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Incoterms 2020 and Commercial Invoice Pre-Flight QA",
+      "description": "Incoterms 2020 and commercial invoice pre-flight checks.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/incoterms-api",
+        "title": "PolicyWorks Incoterms 2020 and Commercial Invoice Pre-Flight QA",
+        "version": "1.0.0",
+        "description": "Incoterms 2020 and commercial invoice pre-flight checks.",
+        "websiteUrl": "https://incoterms-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://incoterms-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:iso20022-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global ISO 20022 Payment Message Validator, Parser and Mapper",
+      "description": "Validate, parse and map ISO 20022 payment messages.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/iso20022-api",
+        "title": "PolicyWorks Global ISO 20022 Payment Message Validator, Parser and Mapper",
+        "version": "1.0.0",
+        "description": "Validate, parse and map ISO 20022 payment messages.",
+        "websiteUrl": "https://iso20022-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://iso20022-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:json-schema-diff-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks JSON Schema and MCP Tool-Contract Breaking-Change Diff",
+      "description": "Compare JSON Schema and MCP tool contracts for breaking changes and schema drift.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/json-schema-diff-api",
+        "title": "PolicyWorks JSON Schema and MCP Tool-Contract Breaking-Change Diff",
+        "version": "1.0.0",
+        "description": "Compare JSON Schema and MCP tool contracts for breaking changes and schema drift.",
+        "websiteUrl": "https://json-schema-diff-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://json-schema-diff-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:k8s-policy-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Kubernetes YAML Security, RBAC and FinOps Policy Linter",
+      "description": "Lint Kubernetes manifests for Pod Security, privileged containers, RBAC and resource limits.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/k8s-policy-api",
+        "title": "PolicyWorks Kubernetes YAML Security, RBAC and FinOps Policy Linter",
+        "version": "1.0.0",
+        "description": "Lint Kubernetes manifests for Pod Security, privileged containers, RBAC and resource limits.",
+        "websiteUrl": "https://k8s-policy-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://k8s-policy-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:landed-cost-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Landed Cost",
+      "description": "Indicative landed cost estimates from tariff schedules and de minimis thresholds.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/landed-cost-api",
+        "title": "PolicyWorks Landed Cost",
+        "version": "1.0.0",
+        "description": "Indicative landed cost estimates from tariff schedules and de minimis thresholds.",
+        "websiteUrl": "https://landed-cost-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://landed-cost-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:lead-hygiene-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global B2B Email, Domain and Phone Hygiene",
+      "description": "Assess B2B email hygiene, domain readiness and phone formats.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/lead-hygiene-api",
+        "title": "PolicyWorks Global B2B Email, Domain and Phone Hygiene",
+        "version": "1.0.0",
+        "description": "Assess B2B email hygiene, domain readiness and phone formats.",
+        "websiteUrl": "https://lead-hygiene-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://lead-hygiene-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:mail-auth-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Email Deliverability and Domain Auth Auditor",
+      "description": "Email deliverability and domain authentication (SPF, DKIM, DMARC) diagnostics.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/mail-auth-api",
+        "title": "PolicyWorks Global Email Deliverability and Domain Auth Auditor",
+        "version": "1.0.0",
+        "description": "Email deliverability and domain authentication (SPF, DKIM, DMARC) diagnostics.",
+        "websiteUrl": "https://mail-auth-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://mail-auth-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:marketplace-margin-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Marketplace Fee, FBA and Unit-Economics Profit",
+      "description": "Marketplace fee, FBA and unit-economics profit estimates.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/marketplace-margin-api",
+        "title": "PolicyWorks Global Marketplace Fee, FBA and Unit-Economics Profit",
+        "version": "1.0.0",
+        "description": "Marketplace fee, FBA and unit-economics profit estimates.",
+        "websiteUrl": "https://marketplace-margin-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://marketplace-margin-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:mcp-canary",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks MCP Canary",
+      "description": "Monitor remote MCP servers for uptime, HTTP status, latency and tool schema drift.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/mcp-canary",
+        "title": "PolicyWorks MCP Canary",
+        "version": "1.0.0",
+        "description": "Monitor remote MCP servers for uptime, HTTP status, latency and tool schema drift.",
+        "websiteUrl": "https://mcp-canary.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://mcp-canary.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:nexus-line",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Nexus Line",
+      "description": "Screen cross-border sales tax, VAT and GST registration thresholds in 89 jurisdictions.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/nexus-line",
+        "title": "PolicyWorks Nexus Line",
+        "version": "1.0.0",
+        "description": "Screen cross-border sales tax, VAT and GST registration thresholds in 89 jurisdictions.",
+        "websiteUrl": "https://nexus-line.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://nexus-line.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:pack-dim-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global 3D Cartonization, Courier DIM Weight and Container Load Planner",
+      "description": "3D cartonisation, courier DIM weight and container load planning.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/pack-dim-api",
+        "title": "PolicyWorks Global 3D Cartonization, Courier DIM Weight and Container Load Planner",
+        "version": "1.0.0",
+        "description": "3D cartonisation, courier DIM weight and container load planning.",
+        "websiteUrl": "https://pack-dim-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://pack-dim-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:payroll-cost-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Payroll Cost",
+      "description": "2026 payroll cost planning estimates across 13+ countries.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/payroll-cost-api",
+        "title": "PolicyWorks Payroll Cost",
+        "version": "1.0.0",
+        "description": "2026 payroll cost planning estimates across 13+ countries.",
+        "websiteUrl": "https://payroll-cost-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://payroll-cost-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:peppol-lookup-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Peppol and E-Invoice Participant Routing Validator",
+      "description": "Validate Peppol participant IDs, derive SML lookup hostnames and audit e-invoice routing.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/peppol-lookup-api",
+        "title": "PolicyWorks Global Peppol and E-Invoice Participant Routing Validator",
+        "version": "1.0.0",
+        "description": "Validate Peppol participant IDs, derive SML lookup hostnames and audit e-invoice routing.",
+        "websiteUrl": "https://peppol-lookup-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://peppol-lookup-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:pii-guard-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global PII and Secret Redactor",
+      "description": "Detect and redact likely personal data and secrets.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/pii-guard-api",
+        "title": "PolicyWorks Global PII and Secret Redactor",
+        "version": "1.0.0",
+        "description": "Detect and redact likely personal data and secrets.",
+        "websiteUrl": "https://pii-guard-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://pii-guard-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:pricing-loc-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Pricing Localiser",
+      "description": "Localised pricing, purchasing power and margin estimates.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/pricing-loc-api",
+        "title": "PolicyWorks Global Pricing Localiser",
+        "version": "1.0.0",
+        "description": "Localised pricing, purchasing power and margin estimates.",
+        "websiteUrl": "https://pricing-loc-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://pricing-loc-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:privacy-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Data Privacy Compliance Auditor",
+      "description": "Screen websites and policies for data privacy compliance signals.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/privacy-qa-api",
+        "title": "PolicyWorks Global Data Privacy Compliance Auditor",
+        "version": "1.0.0",
+        "description": "Screen websites and policies for data privacy compliance signals.",
+        "websiteUrl": "https://privacy-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://privacy-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:prompt-guard-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global LLM Prompt-Injection, Unicode-Smuggling and Agent Guardrail",
+      "description": "Detect prompt injection, Unicode smuggling and agent guardrail risks.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/prompt-guard-api",
+        "title": "PolicyWorks Global LLM Prompt-Injection, Unicode-Smuggling and Agent Guardrail",
+        "version": "1.0.0",
+        "description": "Detect prompt injection, Unicode smuggling and agent guardrail risks.",
+        "websiteUrl": "https://prompt-guard-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://prompt-guard-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:returns-law-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Returns Law",
+      "description": "Screen consumer returns against returns-law rules.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/returns-law-api",
+        "title": "PolicyWorks Returns Law",
+        "version": "1.0.0",
+        "description": "Screen consumer returns against returns-law rules.",
+        "websiteUrl": "https://returns-law-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://returns-law-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:revrec-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks RevRec",
+      "description": "Subscription revenue schedules, billing proration and SaaS metrics.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/revrec-api",
+        "title": "PolicyWorks RevRec",
+        "version": "1.0.0",
+        "description": "Subscription revenue schedules, billing proration and SaaS metrics.",
+        "websiteUrl": "https://revrec-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://revrec-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:sanctions-match-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks B2B Counterparty Name and High-Risk Jurisdiction Screening",
+      "description": "Normalise counterparty names and pre-screen high-risk jurisdictions for B2B onboarding.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/sanctions-match-api",
+        "title": "PolicyWorks B2B Counterparty Name and High-Risk Jurisdiction Screening",
+        "version": "1.0.0",
+        "description": "Normalise counterparty names and pre-screen high-risk jurisdictions for B2B onboarding.",
+        "websiteUrl": "https://sanctions-match-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://sanctions-match-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:sbom-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global SBOM and Supply-Chain Compliance Auditor",
+      "description": "Audit SBOMs (SPDX, CycloneDX) for supply-chain compliance.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/sbom-qa-api",
+        "title": "PolicyWorks Global SBOM and Supply-Chain Compliance Auditor",
+        "version": "1.0.0",
+        "description": "Audit SBOMs (SPDX, CycloneDX) for supply-chain compliance.",
+        "websiteUrl": "https://sbom-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://sbom-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:seo-schema-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Schema.org JSON-LD, OpenGraph, Hreflang and Rich-Result QA",
+      "description": "Audit Schema.org JSON-LD, OpenGraph and hreflang, and generate JSON-LD.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/seo-schema-api",
+        "title": "PolicyWorks Global Schema.org JSON-LD, OpenGraph, Hreflang and Rich-Result QA",
+        "version": "1.0.0",
+        "description": "Audit Schema.org JSON-LD, OpenGraph and hreflang, and generate JSON-LD.",
+        "websiteUrl": "https://seo-schema-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://seo-schema-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:sql-guard-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global AI-Agent SQL Guardrail, Linter and Dialect Translator",
+      "description": "Guardrail and lint SQL from AI agents, and translate dialects, without executing it.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/sql-guard-api",
+        "title": "PolicyWorks Global AI-Agent SQL Guardrail, Linter and Dialect Translator",
+        "version": "1.0.0",
+        "description": "Guardrail and lint SQL from AI agents, and translate dialects, without executing it.",
+        "websiteUrl": "https://sql-guard-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://sql-guard-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:tariff-origin-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global FTA Rules-of-Origin and Regional Value Content",
+      "description": "Calculate FTA regional value content, tariff shifts and origin preference eligibility.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/tariff-origin-api",
+        "title": "PolicyWorks Global FTA Rules-of-Origin and Regional Value Content",
+        "version": "1.0.0",
+        "description": "Calculate FTA regional value content, tariff shifts and origin preference eligibility.",
+        "websiteUrl": "https://tariff-origin-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://tariff-origin-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:tax-calc-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global VAT, GST, Reverse-Charge and Invoice Math",
+      "description": "VAT, GST, reverse-charge and invoice math.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/tax-calc-api",
+        "title": "PolicyWorks Global VAT, GST, Reverse-Charge and Invoice Math",
+        "version": "1.0.0",
+        "description": "VAT, GST, reverse-charge and invoice math.",
+        "websiteUrl": "https://tax-calc-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://tax-calc-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:tax-id-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Business Tax ID and Company Registration Validator",
+      "description": "Checks business tax ID and company registration number formats and checksums for supported...",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/tax-id-api",
+        "title": "PolicyWorks Global Business Tax ID and Company Registration Validator",
+        "version": "1.0.0",
+        "description": "Checks business tax ID and company registration number formats and checksums for supported...",
+        "websiteUrl": "https://tax-id-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://tax-id-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:terraform-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Terraform Plan and IaC Security, Tagging and Cost-Drift Linter",
+      "description": "Audit Terraform plans for public buckets, open security groups, encryption and missing tags.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/terraform-qa-api",
+        "title": "PolicyWorks Terraform Plan and IaC Security, Tagging and Cost-Drift Linter",
+        "version": "1.0.0",
+        "description": "Audit Terraform plans for public buckets, open security groups, encryption and missing tags.",
+        "websiteUrl": "https://terraform-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://terraform-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:tls-headers-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global HTTP Security Headers, CSP and CORS Misconfiguration Auditor",
+      "description": "Audit HTTP security headers, CSP and CORS, and suggest hardened configuration.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/tls-headers-api",
+        "title": "PolicyWorks Global HTTP Security Headers, CSP and CORS Misconfiguration Auditor",
+        "version": "1.0.0",
+        "description": "Audit HTTP security headers, CSP and CORS, and suggest hardened configuration.",
+        "websiteUrl": "https://tls-headers-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://tls-headers-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:ukca-ce-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global Product Conformity (CE, UKCA, FCC, PSE, BIS, RCM) QA",
+      "description": "Check CE, UKCA, FCC, PSE, BIS and RCM conformity marks and declarations of conformity.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/ukca-ce-api",
+        "title": "PolicyWorks Global Product Conformity (CE, UKCA, FCC, PSE, BIS, RCM) QA",
+        "version": "1.0.0",
+        "description": "Check CE, UKCA, FCC, PSE, BIS and RCM conformity marks and declarations of conformity.",
+        "websiteUrl": "https://ukca-ce-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://ukca-ce-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:usage-rating-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Usage Rating",
+      "description": "Rate SaaS and AI usage for metered billing.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/usage-rating-api",
+        "title": "PolicyWorks Usage Rating",
+        "version": "1.0.0",
+        "description": "Rate SaaS and AI usage for metered billing.",
+        "websiteUrl": "https://usage-rating-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://usage-rating-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:web-compliance-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Web Compliance Scanner",
+      "description": "Scan public URLs for technical security, privacy and crawler signals.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/web-compliance-api",
+        "title": "PolicyWorks Web Compliance Scanner",
+        "version": "1.0.0",
+        "description": "Scan public URLs for technical security, privacy and crawler signals.",
+        "websiteUrl": "https://web-compliance-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://web-compliance-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:webhook-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Global AI-Agent Webhook QArail, Linter and Dialect Translator",
+      "description": "Lint and test webhooks used by AI agents.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/webhook-qa-api",
+        "title": "PolicyWorks Global AI-Agent Webhook QArail, Linter and Dialect Translator",
+        "version": "1.0.0",
+        "description": "Lint and test webhooks used by AI agents.",
+        "websiteUrl": "https://webhook-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://webhook-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:workdays-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Workdays",
+      "description": "Business days, holidays and settlement dates across 35 calendars.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/workdays-api",
+        "title": "PolicyWorks Workdays",
+        "version": "1.0.0",
+        "description": "Business days, holidays and settlement dates across 35 calendars.",
+        "websiteUrl": "https://workdays-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://workdays-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:caption-qa-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Caption QA",
+      "description": "Validate SRT and WebVTT subtitles for timing, reading speed, line length and broadcast style rules.",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/caption-qa-api",
+        "title": "PolicyWorks Caption QA",
+        "version": "1.0.0",
+        "description": "Validate SRT and WebVTT subtitles for timing, reading speed, line length and broadcast style rules.",
+        "websiteUrl": "https://caption-qa-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://caption-qa-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:gst-in-jp-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks India GST and Japan Qualified Invoice QA",
+      "description": "Check India GST identifiers, HSN lengths and tax arithmetic, and Japan qualified invoice...",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/gst-in-jp-api",
+        "title": "PolicyWorks India GST and Japan Qualified Invoice QA",
+        "version": "1.0.0",
+        "description": "Check India GST identifiers, HSN lengths and tax arithmetic, and Japan qualified invoice...",
+        "websiteUrl": "https://gst-in-jp-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://gst-in-jp-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:ca-uk-payroll-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Canada and UK Payroll Cost Checker",
+      "description": "Check payroll calculations for Canada, the UK and the United States against configured tax and...",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/ca-uk-payroll-api",
+        "title": "PolicyWorks Canada and UK Payroll Cost Checker",
+        "version": "1.0.0",
+        "description": "Check payroll calculations for Canada, the UK and the United States against configured tax and...",
+        "websiteUrl": "https://ca-uk-payroll-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://ca-uk-payroll-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "urn:air:policyworks.com.au:mcp:xborder-customs-api",
+      "type": "application/mcp-server-card+json",
+      "displayName": "PolicyWorks Cross-Border Commercial Invoice and Customs Packing List QA",
+      "description": "Audit commercial invoices and customs packing lists for commodity code format, Incoterms...",
+      "data": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "au.com.policyworks/xborder-customs-api",
+        "title": "PolicyWorks Cross-Border Commercial Invoice and Customs Packing List QA",
+        "version": "1.0.0",
+        "description": "Audit commercial invoices and customs packing lists for commodity code format, Incoterms...",
+        "websiteUrl": "https://xborder-customs-api.steve-cc1.workers.dev/",
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://xborder-customs-api.steve-cc1.workers.dev/mcp",
+            "supportedProtocolVersions": [
+              "2025-11-25",
+              "2025-06-18",
+              "2025-03-26"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
