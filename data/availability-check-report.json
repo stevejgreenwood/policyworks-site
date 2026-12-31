@@ -1,13 +1,13 @@
 {
-  "runAt": "2026-12-31T05:34:26.689Z",
+  "runAt": "2026-12-31T05:56:33.312Z",
   "listingsInFile": 232,
   "checked": 227,
   "verified": 224,
   "shownOnSite": 224,
   "failed": 3,
   "skippedNoUrl": 5,
-  "browserChecked": 19,
-  "browserVerified": 16,
+  "browserChecked": 21,
+  "browserVerified": 18,
   "autoPromoted": [],
   "byChannel": {
     "rapidapi": {
@@ -77,7 +77,7 @@
       "listings": 2,
       "verified": 2,
       "shownOnSite": 2,
-      "browserChecked": 0,
+      "browserChecked": 2,
       "failures": []
     },
     "mcpservers-org": {
@@ -131,8 +131,8 @@
         {
           "product": "P103",
           "url": "https://alternativeto.net/software/policyworks-peppol-e-invoice-validator/about/",
-          "httpStatus": 404,
-          "reason": "404 not found on rendered page, not a pass"
+          "httpStatus": 403,
+          "reason": "403 bot challenge (Cloudflare) still shown after headless browser wait, could not verify"
         }
       ]
     }
