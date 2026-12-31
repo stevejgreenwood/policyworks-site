@@ -152,7 +152,7 @@
     <span class="badge-channel">Direct Stripe</span>
   </div>
   <h3>Sanctions and Export List Change Ledger</h3>
-  <p class="card-desc">Machine-readable weekly sanctions and export-control change ledger across US Treasury OFAC, US Commerce BIS/ITA CSL, and UK FCDO/OFSI. PII-stripped, formula-safe CSV and JSON.</p>
+  <p class="card-desc">Weekly change ledger from US Treasury OFAC SDN and Non-SDN lists and UK Sanctions List entities and ships. Contains personal information: names and listed identifiers of designated individuals. Formula-safe CSV and JSON.</p>
   <div class="card-foot">
     <span class="price">US$199/mo</span>
     <a class="card-link" href="https://sanctions.policyworks.com.au/" target="_blank" rel="noopener">View tool &rarr;</a>
@@ -341,7 +341,7 @@
       link: "https://peppol.policyworks.com.au/"
     },
     sanctions: {
-      in: "sources: US OFAC SDN, BIS Entity List, EU Consolidated, UK OFSI, AU DFAT",
+      in: "sources: US OFAC SDN and Non-SDN, UK Sanctions List entities and ships",
       rule: "Weekly deterministic diff across entity names, aliases, programs and effective dates",
       out: "DELTA: 14 additions, 3 amendments, 1 removal logged with source citations.",
       tool: "Sanctions & Export Change Ledger",

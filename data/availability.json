@@ -665,7 +665,7 @@
       "name": "Sanctions and Export List Change Ledger",
       "family": "change-tracking",
       "price": "US$199/mo",
-      "description": "Machine-readable weekly sanctions and export-control change ledger across US Treasury OFAC, US Commerce BIS/ITA CSL, and UK FCDO/OFSI. PII-stripped, formula-safe CSV and JSON.",
+      "description": "Weekly change ledger from US Treasury OFAC SDN and Non-SDN lists and UK Sanctions List entities and ships. Contains personal information: names and listed identifiers of designated individuals. Formula-safe CSV and JSON.",
       "page": "https://sanctions.policyworks.com.au/",
       "direct": true,
       "listings": {}
