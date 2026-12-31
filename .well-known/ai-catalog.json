@@ -1291,11 +1291,11 @@
         "title": "PolicyWorks Global Business Tax ID and Company Registration Validator",
         "version": "1.0.0",
         "description": "Checks business tax ID and company registration number formats and checksums for supported...",
-        "websiteUrl": "https://tax-id-api.steve-cc1.workers.dev/",
+        "websiteUrl": "https://tax-id.policyworks.com.au/",
         "remotes": [
           {
             "type": "streamable-http",
-            "url": "https://tax-id-api.steve-cc1.workers.dev/mcp",
+            "url": "https://tax-id.policyworks.com.au/mcp",
             "supportedProtocolVersions": [
               "2025-11-25",
               "2025-06-18",

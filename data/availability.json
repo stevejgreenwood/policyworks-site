@@ -1792,7 +1792,7 @@
       "family": "invoices-tax",
       "price": "From US$19",
       "description": "Check and normalise 14 tax and company registration identifier types across the EU and nine other countries. Submitted tax and registration identifiers are never logged or stored.",
-      "page": "https://tax-id-api.steve-cc1.workers.dev/",
+      "page": "https://tax-id.policyworks.com.au/",
       "direct": true,
       "listings": {
         "rapidapi": {
