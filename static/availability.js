@@ -103,6 +103,17 @@
     return out;
   }
 
+  // Link labels read as plain sentences. Channels named "Use in ..." (for example
+  // "Use in Zapier") read "Use in Zapier for <tool>"; the rest read "View <tool> on <channel>".
+  function openLabel(channelName, productName) {
+    var name = String(channelName || "");
+    if (name.indexOf("Use in ") === 0) return name + " for " + productName + NEW_TAB;
+    return "View " + productName + " on " + name + NEW_TAB;
+  }
+
+  // Channels that are invite-only for now. A product page with one of these shown gets a note.
+  var INVITE_ONLY_CHANNELS = { zapier: true };
+
   // Compact pill: monogram plus channel name. Links open in a new tab.
   function badge(item, productName, small) {
     var cls = "chan-badge" + (small ? " chan-badge--sm" : "") + (item.id === "direct" ? " chan-badge--direct" : "");
@@ -111,7 +122,7 @@
       href: item.url,
       target: "_blank",
       rel: "noopener",
-      "aria-label": "View " + productName + " on " + item.channel.name + NEW_TAB
+      "aria-label": openLabel(item.channel.name, productName)
     });
     a.style.setProperty("--chan", safeColor(item.channel.color));
     a.appendChild(el("span", { class: "chan-mark", "aria-hidden": "true" }, monogram(item.channel)));
@@ -166,6 +177,19 @@
     if (!items.length) {
       slot.appendChild(el("p", { class: "avail-note" }, "No listings are live yet for this tool."));
     }
+
+    // One invite-only note after the buttons. The static page may already carry it (for buyers without JavaScript).
+    var invite = items.filter(function (item) { return INVITE_ONLY_CHANNELS[item.id]; })[0];
+    var note = document.getElementById("avail-invite");
+    if (invite) {
+      if (!note) {
+        note = el("p", { id: "avail-invite", class: "avail-note" });
+        slot.parentNode.insertBefore(note, slot.nextSibling);
+      }
+      note.textContent = invite.channel.name + " is invite-only for now.";
+    } else if (note) {
+      note.parentNode.removeChild(note);
+    }
   }
 
   // ---------------------------------------------------------------- where to buy
@@ -216,7 +240,7 @@
         href: safeUrl(listing.url),
         target: "_blank",
         rel: "noopener",
-        "aria-label": "View " + product.name + " on " + channel.name + NEW_TAB
+        "aria-label": openLabel(channel.name, product.name)
       }, "Listing"));
       list.appendChild(li);
     });

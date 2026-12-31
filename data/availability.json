@@ -189,12 +189,12 @@
     },
     {
       "id": "zapier",
-      "name": "Zapier",
+      "name": "Use in Zapier",
       "kind": "App directory",
       "homepage": null,
       "mark": "Z",
       "color": "#8A3B00",
-      "description": "Zapier integrations for no-code workflow automation.",
+      "description": "PolicyWorks tools as Zapier integrations for no-code workflow automation. Invite-only for now.",
       "status": "pending"
     },
     {
@@ -401,6 +401,12 @@
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        },
+        "zapier": {
+          "url": "https://zapier.com/developer/public-invite/254609/7d7fef512d1a8bb15ce987e4e46afeff/",
+          "status": "manual_verified",
+          "manualVerifiedAt": "2026-12-31",
+          "manualSource": "Sales confirmed published (invite-only Zapier listing)"
         }
       }
     },
@@ -614,6 +620,12 @@
           "httpStatus": 403,
           "method": "browser",
           "reason": "403 bot challenge (Cloudflare) still shown after headless browser wait, could not verify"
+        },
+        "zapier": {
+          "url": "https://zapier.com/developer/public-invite/254609/7d7fef512d1a8bb15ce987e4e46afeff/",
+          "status": "manual_verified",
+          "manualVerifiedAt": "2026-12-31",
+          "manualSource": "Sales confirmed published (invite-only Zapier listing)"
         }
       }
     },
@@ -1855,6 +1867,12 @@
           "httpStatus": 403,
           "method": "browser",
           "reason": "403 bot challenge (Cloudflare) still shown after headless browser wait, could not verify"
+        },
+        "zapier": {
+          "url": "https://zapier.com/developer/public-invite/254609/7d7fef512d1a8bb15ce987e4e46afeff/",
+          "status": "manual_verified",
+          "manualVerifiedAt": "2026-12-31",
+          "manualSource": "Sales confirmed published (invite-only Zapier listing)"
         }
       }
     },
@@ -3882,6 +3900,12 @@
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        },
+        "zapier": {
+          "url": "https://zapier.com/developer/public-invite/254596/6c5007b1ced7282264be0ee206eda794/",
+          "status": "manual_verified",
+          "manualVerifiedAt": "2026-12-31",
+          "manualSource": "Sales confirmed published (invite-only Zapier listing)"
         }
       }
     },

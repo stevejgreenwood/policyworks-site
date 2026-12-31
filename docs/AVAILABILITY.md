@@ -58,7 +58,7 @@ Do not edit `verified`, `checkedAt`, `httpStatus`, `method` or `reason`. The che
 
 ## manual_verified (last resort)
 
-Use this only when Sales has confirmed a listing is published and the automated check cannot verify it, for example because the site blocks the check. Do not use it for anything else.
+Use this only when Sales has confirmed a listing is published and the automated check cannot verify it, for example because the site blocks the check, or because it is an invite-only page. Zapier invite pages redirect to a Zapier login page, so the check cannot confirm them. Do not use it for anything else.
 
 ```json
 "cursor-directory": {
@@ -95,7 +95,7 @@ Use these ids as keys under `listings`:
 | `capterra` | Capterra |
 | `saashub` | SaaSHub |
 | `alternativeto` | AlternativeTo |
-| `zapier` | Zapier |
+| `zapier` | Use in Zapier (invite-only for now) |
 | `chrome-web-store` | Chrome Web Store |
 | `aws-marketplace` | AWS Marketplace |
 | `atlassian` | Atlassian Marketplace |
