@@ -262,6 +262,42 @@
           "Page not found"
         ]
       }
+    },
+    {
+      "id": "allmcps",
+      "name": "AllMCPs",
+      "kind": "MCP directory",
+      "homepage": "https://allmcps.com/",
+      "mark": "AM",
+      "color": "#285E72",
+      "description": "MCP server directory on AllMCPs for developers and AI agent builders.",
+      "checks": {
+        "mustContain": [
+          "PolicyWorks"
+        ],
+        "mustNotContain": [
+          "Pending approval",
+          "Page not found"
+        ]
+      }
+    },
+    {
+      "id": "vatfaqs",
+      "name": "VATfaqs",
+      "kind": "Tax directory",
+      "homepage": "https://www.vatfaqs.com/",
+      "mark": "VF",
+      "color": "#704B27",
+      "description": "VAT, GST and invoicing software ecosystem on VATfaqs.",
+      "checks": {
+        "mustContain": [
+          "PolicyWorks"
+        ],
+        "mustNotContain": [
+          "Pending approval",
+          "Page not found"
+        ]
+      }
     }
   ],
   "products": [
@@ -558,6 +594,16 @@
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
+        },
+        "allmcps": {
+          "url": "https://allmcps.com/mcp/peppol-e-invoice-validator-ubl-cii-en-16931-a-nz-peppol",
+          "status": "pending",
+          "autoPromote": true
+        },
+        "vatfaqs": {
+          "url": "https://www.vatfaqs.com/ecosystem/policyworks",
+          "status": "pending",
+          "autoPromote": true
         }
       }
     },
@@ -1789,6 +1835,11 @@
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        },
+        "allmcps": {
+          "url": "https://allmcps.com/mcp/global-business-tax-id-company-registration-validator-api",
+          "status": "pending",
+          "autoPromote": true
         }
       }
     },
