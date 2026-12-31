@@ -1,12 +1,12 @@
 {
-  "runAt": "2026-12-31T09:19:15.902Z",
-  "listingsInFile": 241,
-  "checked": 236,
+  "runAt": "2026-12-31T11:02:43.907Z",
+  "listingsInFile": 243,
+  "checked": 238,
   "verified": 230,
-  "shownOnSite": 230,
-  "failed": 6,
+  "shownOnSite": 232,
+  "failed": 8,
   "skippedNoUrl": 5,
-  "browserChecked": 24,
+  "browserChecked": 26,
   "browserVerified": 18,
   "autoPromoted": [],
   "byChannel": {
@@ -142,6 +142,26 @@
       "shownOnSite": 4,
       "browserChecked": 0,
       "failures": []
+    },
+    "odoo": {
+      "listings": 2,
+      "verified": 0,
+      "shownOnSite": 2,
+      "browserChecked": 2,
+      "failures": [
+        {
+          "product": "P103",
+          "url": "https://apps.odoo.com/apps/modules/19.0/policyworks_peppol_invoice_check",
+          "httpStatus": 403,
+          "reason": "403 on rendered page, not a pass"
+        },
+        {
+          "product": "P106",
+          "url": "https://apps.odoo.com/apps/modules/19.0/policyworks_tax_id_contact_check",
+          "httpStatus": 403,
+          "reason": "403 on rendered page, not a pass"
+        }
+      ]
     },
     "fazier": {
       "listings": 1,
