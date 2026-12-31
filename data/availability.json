@@ -10,7 +10,7 @@
     "Direct is always shown from each product's own page when direct is true. Products sold on another channel only set direct to false."
   ],
   "schemaVersion": 1,
-  "lastChecked": "2026-12-31T06:21:17.093Z",
+  "lastChecked": "2026-12-31T09:19:15.902Z",
   "channels": [
     {
       "id": "direct",
@@ -315,7 +315,7 @@
           "url": "https://rapidapi.com/policyworks-policyworks-default/api/ato-tax-invoice-checker-api-by-policyworks2",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -325,7 +325,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -338,7 +338,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -350,7 +350,7 @@
             "au.com.policyworks/ato-tax-invoice-checker"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -359,7 +359,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/ato-tax-invoice-checker",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -371,7 +371,7 @@
             "ATO Tax Invoice Checker"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 429 bot challenge (Vercel), content checks passed, redirected to grok-build.directory"
@@ -380,7 +380,7 @@
           "url": "https://mcp.so/servers/ato-tax-invoice-checker",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 403 bot challenge (Cloudflare), content checks passed"
@@ -397,7 +397,7 @@
           "status": "live",
           "titleMustContain": "ATO Tax Invoice Checker",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -406,7 +406,12 @@
           "url": "https://zapier.com/developer/public-invite/254609/7d7fef512d1a8bb15ce987e4e46afeff/",
           "status": "manual_verified",
           "manualVerifiedAt": "2026-12-31",
-          "manualSource": "Sales confirmed published (invite-only Zapier listing)"
+          "manualSource": "Sales confirmed published (invite-only Zapier listing)",
+          "verified": true,
+          "checkedAt": "2026-12-31T09:19:15.902Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
         }
       }
     },
@@ -446,7 +451,7 @@
           "url": "https://rapidapi.com/policyworks-policyworks-default/api/policyworks-peppol-ubl-2-1-en-16931-e-invoice-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -456,7 +461,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -469,7 +474,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -481,7 +486,7 @@
             "au.com.policyworks/einvoice-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -490,7 +495,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/einvoice-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -502,7 +507,7 @@
             "Peppol E-Invoice Validator"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 429 bot challenge (Vercel), content checks passed, redirected to grok-build.directory"
@@ -511,7 +516,7 @@
           "url": "https://mcp.so/servers/peppol-e-invoice-validator",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 403 bot challenge (Cloudflare), content checks passed"
@@ -523,7 +528,7 @@
             "PolicyWorks eInvoice QA API"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 403 bot challenge (Cloudflare), content checks passed"
@@ -557,7 +562,7 @@
             "Pending approval"
           ],
           "verified": false,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "content check failed: found \"Pending approval\" (headless browser)"
@@ -566,7 +571,7 @@
           "url": "https://alternativeto.net/software/policyworks-peppol-e-invoice-validator/about/",
           "status": "unverified",
           "verified": false,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 403,
           "method": "browser",
           "reason": "403 bot challenge (Cloudflare) still shown after headless browser wait, could not verify"
@@ -576,7 +581,7 @@
           "status": "live",
           "titleMustContain": "Peppol E-Invoice Validator",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -586,7 +591,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Peppol E-Invoice Validator",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -596,7 +601,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Peppol E-Invoice Validator",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -606,7 +611,7 @@
           "status": "pending",
           "autoPromote": true,
           "verified": false,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 403,
           "method": "browser",
           "reason": "403 bot challenge (Cloudflare) still shown after headless browser wait, could not verify"
@@ -616,7 +621,7 @@
           "status": "pending",
           "autoPromote": true,
           "verified": false,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 403,
           "method": "browser",
           "reason": "403 bot challenge (Cloudflare) still shown after headless browser wait, could not verify"
@@ -625,7 +630,12 @@
           "url": "https://zapier.com/developer/public-invite/254609/7d7fef512d1a8bb15ce987e4e46afeff/",
           "status": "manual_verified",
           "manualVerifiedAt": "2026-12-31",
-          "manualSource": "Sales confirmed published (invite-only Zapier listing)"
+          "manualSource": "Sales confirmed published (invite-only Zapier listing)",
+          "verified": true,
+          "checkedAt": "2026-12-31T09:19:15.902Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
         }
       }
     },
@@ -655,7 +665,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -691,7 +701,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -703,7 +713,7 @@
             "au.com.policyworks/feed-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -712,7 +722,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/feed-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -722,7 +732,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Feed QA",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -846,7 +856,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -858,7 +868,7 @@
             "au.com.policyworks/api-contract-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -867,7 +877,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/api-contract-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -892,7 +902,7 @@
             "au-invoice-preflight"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -917,7 +927,7 @@
             "ausgeo-crosswalk"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -942,7 +952,7 @@
             "austender-contracts"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -967,7 +977,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -979,7 +989,7 @@
             "au.com.policyworks/sanctions-match-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -988,7 +998,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/sanctions-match-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1021,7 +1031,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -1034,7 +1044,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1046,7 +1056,7 @@
             "au.com.policyworks/bank-recon-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1055,7 +1065,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/bank-recon-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1132,7 +1142,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -1157,7 +1167,7 @@
             "clean-page-extractor"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1193,7 +1203,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1205,7 +1215,7 @@
             "au.com.policyworks/contract-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1214,7 +1224,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/contract-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1305,7 +1315,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1317,7 +1327,7 @@
             "au.com.policyworks/dockerfile-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1326,7 +1336,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/dockerfile-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1348,7 +1358,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -1384,7 +1394,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1396,7 +1406,7 @@
             "au.com.policyworks/gpsr-eu-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1405,7 +1415,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/gpsr-eu-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1427,7 +1437,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -1482,7 +1492,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -1507,7 +1517,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1519,7 +1529,7 @@
             "au.com.policyworks/pack-dim-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1528,7 +1538,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/pack-dim-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1553,7 +1563,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1565,7 +1575,7 @@
             "au.com.policyworks/address-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1574,7 +1584,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/address-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1596,7 +1606,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -1609,7 +1619,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1621,7 +1631,7 @@
             "au.com.policyworks/sql-guard-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1630,7 +1640,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/sql-guard-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1655,7 +1665,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1667,7 +1677,7 @@
             "au.com.policyworks/webhook-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1676,7 +1686,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/webhook-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1701,7 +1711,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1713,7 +1723,7 @@
             "au.com.policyworks/lead-hygiene-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1722,7 +1732,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/lead-hygiene-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1747,7 +1757,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1759,7 +1769,7 @@
             "au.com.policyworks/bank-id-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1768,7 +1778,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/bank-id-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1789,7 +1799,7 @@
           "url": "https://rapidapi.com/policyworks-policyworks-default/api/global-tax-id-validator-api-by-policyworks",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1802,7 +1812,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1814,7 +1824,7 @@
             "au.com.policyworks/tax-id-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1823,7 +1833,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/tax-id-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1836,7 +1846,7 @@
             "Flagged by the security agent"
           ],
           "verified": false,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "content check failed: found \"Hidden from the directory\"; content check failed: found \"Flagged by the security agent\" (headless browser), redirected to grok-build.directory"
@@ -1853,7 +1863,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Global Business Tax ID and Company Registration Validator",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -1863,7 +1873,7 @@
           "status": "pending",
           "autoPromote": true,
           "verified": false,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 403,
           "method": "browser",
           "reason": "403 bot challenge (Cloudflare) still shown after headless browser wait, could not verify"
@@ -1872,7 +1882,12 @@
           "url": "https://zapier.com/developer/public-invite/254609/7d7fef512d1a8bb15ce987e4e46afeff/",
           "status": "manual_verified",
           "manualVerifiedAt": "2026-12-31",
-          "manualSource": "Sales confirmed published (invite-only Zapier listing)"
+          "manualSource": "Sales confirmed published (invite-only Zapier listing)",
+          "verified": true,
+          "checkedAt": "2026-12-31T09:19:15.902Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
         }
       }
     },
@@ -1894,7 +1909,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1906,7 +1921,7 @@
             "au.com.policyworks/cron-tz-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1915,7 +1930,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/cron-tz-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1940,7 +1955,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1952,7 +1967,7 @@
             "au.com.policyworks/data-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1961,7 +1976,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/data-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -1986,7 +2001,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -1998,7 +2013,7 @@
             "au.com.policyworks/privacy-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2007,7 +2022,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/privacy-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2032,7 +2047,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2044,7 +2059,7 @@
             "au.com.policyworks/domain-intel-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2053,7 +2068,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/domain-intel-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2078,7 +2093,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2090,7 +2105,7 @@
             "au.com.policyworks/edi-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2099,7 +2114,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/edi-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2124,7 +2139,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2136,7 +2151,7 @@
             "au.com.policyworks/mail-auth-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2145,7 +2160,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/mail-auth-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2170,7 +2185,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2182,7 +2197,7 @@
             "au.com.policyworks/finance-math-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2191,7 +2206,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/finance-math-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2216,7 +2231,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2228,7 +2243,7 @@
             "au.com.policyworks/tariff-origin-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2237,7 +2252,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/tariff-origin-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2262,7 +2277,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2274,7 +2289,7 @@
             "au.com.policyworks/barcode-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2283,7 +2298,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/barcode-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2293,7 +2308,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Global GS1, Retail Barcode and Packaging Label QA",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -2318,7 +2333,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2330,7 +2345,7 @@
             "au.com.policyworks/hs-code-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2339,7 +2354,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/hs-code-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2349,7 +2364,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Global HS Code",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -2371,7 +2386,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -2384,7 +2399,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2396,7 +2411,7 @@
             "au.com.policyworks/tls-headers-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2405,7 +2420,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/tls-headers-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2430,7 +2445,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2442,7 +2457,7 @@
             "au.com.policyworks/i18n-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2451,7 +2466,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/i18n-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2476,7 +2491,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2488,7 +2503,7 @@
             "au.com.policyworks/global-invoice-checker"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2497,7 +2512,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/global-invoice-checker",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2507,7 +2522,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Global Invoice Checker",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -2532,7 +2547,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2544,7 +2559,7 @@
             "au.com.policyworks/iso20022-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2553,7 +2568,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/iso20022-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2575,7 +2590,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -2588,7 +2603,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2600,7 +2615,7 @@
             "au.com.policyworks/auth-lint-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2609,7 +2624,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/auth-lint-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2631,7 +2646,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -2644,7 +2659,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2656,7 +2671,7 @@
             "au.com.policyworks/prompt-guard-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2665,7 +2680,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/prompt-guard-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2690,7 +2705,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2702,7 +2717,7 @@
             "au.com.policyworks/marketplace-margin-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2711,7 +2726,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/marketplace-margin-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2736,7 +2751,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2748,7 +2763,7 @@
             "au.com.policyworks/peppol-lookup-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2757,7 +2772,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/peppol-lookup-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2782,7 +2797,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2794,7 +2809,7 @@
             "au.com.policyworks/pii-guard-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2803,7 +2818,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/pii-guard-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2828,7 +2843,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2840,7 +2855,7 @@
             "au.com.policyworks/pricing-loc-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2849,7 +2864,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/pricing-loc-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2874,7 +2889,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2886,7 +2901,7 @@
             "au.com.policyworks/ukca-ce-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2895,7 +2910,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/ukca-ce-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2920,7 +2935,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2932,7 +2947,7 @@
             "au.com.policyworks/sbom-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2941,7 +2956,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/sbom-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -2963,7 +2978,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -2976,7 +2991,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2988,7 +3003,7 @@
             "au.com.policyworks/seo-schema-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -2997,7 +3012,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/seo-schema-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3022,7 +3037,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3034,7 +3049,7 @@
             "au.com.policyworks/carbon-calc-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3043,7 +3058,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/carbon-calc-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3053,7 +3068,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Global Scope 3 Carbon, Freight, Travel and Cloud/AI Emissions Calculator",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -3078,7 +3093,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3090,7 +3105,7 @@
             "au.com.policyworks/tax-calc-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3099,7 +3114,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/tax-calc-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3109,7 +3124,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Global VAT, GST, Reverse-Charge and Invoice Math",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -3131,7 +3146,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -3144,7 +3159,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3156,7 +3171,7 @@
             "au.com.policyworks/a11y-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3165,7 +3180,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/a11y-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3190,7 +3205,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3202,7 +3217,7 @@
             "au.com.policyworks/graphql-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3211,7 +3226,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/graphql-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3247,7 +3262,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3259,7 +3274,7 @@
             "au.com.policyworks/incoterms-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3268,7 +3283,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/incoterms-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3278,7 +3293,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Incoterms 2020 and Commercial Invoice Pre-Flight QA",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -3322,7 +3337,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -3358,7 +3373,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3370,7 +3385,7 @@
             "au.com.policyworks/json-schema-diff-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3379,7 +3394,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/json-schema-diff-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3404,7 +3419,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3416,7 +3431,7 @@
             "au.com.policyworks/k8s-policy-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3425,7 +3440,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/k8s-policy-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3450,7 +3465,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3462,7 +3477,7 @@
             "au.com.policyworks/landed-cost-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3471,7 +3486,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/landed-cost-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3481,7 +3496,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Landed Cost",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -3517,7 +3532,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3529,7 +3544,7 @@
             "au.com.policyworks/doc-prep-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3538,7 +3553,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/doc-prep-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3585,7 +3600,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3597,7 +3612,7 @@
             "au.com.policyworks/gtin-collision-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3606,7 +3621,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/gtin-collision-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3631,7 +3646,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3643,7 +3658,7 @@
             "au.com.policyworks/mcp-canary"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3652,7 +3667,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/mcp-canary",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3688,7 +3703,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3700,7 +3715,7 @@
             "au.com.policyworks/nexus-line"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3709,7 +3724,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/nexus-line",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3719,7 +3734,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Nexus Line",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -3741,7 +3756,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -3785,7 +3800,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -3798,7 +3813,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3810,7 +3825,7 @@
             "au.com.policyworks/payroll-cost-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3819,7 +3834,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/payroll-cost-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3863,7 +3878,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -3896,7 +3911,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -3905,7 +3920,12 @@
           "url": "https://zapier.com/developer/public-invite/254596/6c5007b1ced7282264be0ee206eda794/",
           "status": "manual_verified",
           "manualVerifiedAt": "2026-12-31",
-          "manualSource": "Sales confirmed published (invite-only Zapier listing)"
+          "manualSource": "Sales confirmed published (invite-only Zapier listing)",
+          "verified": true,
+          "checkedAt": "2026-12-31T09:19:15.902Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
         }
       }
     },
@@ -3960,7 +3980,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3972,7 +3992,7 @@
             "au.com.policyworks/returns-law-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -3981,7 +4001,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/returns-law-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -3991,7 +4011,7 @@
           "status": "live",
           "titleMustContain": "PolicyWorks Returns Law",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "browser",
           "reason": "verified with headless browser after 200 page without listing content, content checks passed"
@@ -4016,7 +4036,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4028,7 +4048,7 @@
             "au.com.policyworks/revrec-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4037,7 +4057,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/revrec-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -4059,7 +4079,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -4095,7 +4115,7 @@
             "sitemap-link-auditor"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4120,7 +4140,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4132,7 +4152,7 @@
             "au.com.policyworks/date-replay-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4141,7 +4161,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/date-replay-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -4185,7 +4205,7 @@
           "status": "live",
           "verify": "npm-registry",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "npm-registry",
           "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
@@ -4210,7 +4230,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4222,7 +4242,7 @@
             "au.com.policyworks/terraform-qa-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4231,7 +4251,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/terraform-qa-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -4333,7 +4353,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4345,7 +4365,7 @@
             "au.com.policyworks/usage-rating-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4354,7 +4374,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/usage-rating-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -4412,7 +4432,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4424,7 +4444,7 @@
             "au.com.policyworks/web-compliance-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4433,7 +4453,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/web-compliance-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
@@ -4480,7 +4500,7 @@
             "PolicyWorks"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4492,7 +4512,7 @@
             "au.com.policyworks/workdays-api"
           ],
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK, content checks passed"
@@ -4501,7 +4521,7 @@
           "url": "https://glama.ai/mcp/connectors/au.com.policyworks/workdays-api",
           "status": "live",
           "verified": true,
-          "checkedAt": "2026-12-31T06:21:17.093Z",
+          "checkedAt": "2026-12-31T09:19:15.902Z",
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"

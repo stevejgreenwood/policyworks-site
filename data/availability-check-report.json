@@ -1,9 +1,9 @@
 {
-  "runAt": "2026-12-31T06:21:17.093Z",
-  "listingsInFile": 237,
-  "checked": 232,
-  "verified": 226,
-  "shownOnSite": 226,
+  "runAt": "2026-12-31T09:19:15.902Z",
+  "listingsInFile": 241,
+  "checked": 236,
+  "verified": 230,
+  "shownOnSite": 230,
   "failed": 6,
   "skippedNoUrl": 5,
   "browserChecked": 24,
@@ -135,6 +135,13 @@
           "reason": "403 bot challenge (Cloudflare) still shown after headless browser wait, could not verify"
         }
       ]
+    },
+    "zapier": {
+      "listings": 4,
+      "verified": 4,
+      "shownOnSite": 4,
+      "browserChecked": 0,
+      "failures": []
     },
     "fazier": {
       "listings": 1,
