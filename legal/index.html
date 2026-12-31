@@ -40,7 +40,7 @@
 <section class="hero-sub"><div class="wrap">
   <h1>Legal information</h1>
   <p class="lead">Company details, privacy, terms and cookies.</p>
-  <p class="toc small"><a href="#company">Company details</a><a href="#impressum">Legal notice (EU visitors)</a><a href="#privacy">Privacy</a><a href="#terms">Terms of use</a><a href="#cookies">Cookies</a><a href="/refund/">Refund and cancellation</a></p>
+  <p class="toc small"><a href="#company">Company details</a><a href="#impressum">Legal notice (EU visitors)</a><a href="#privacy">Privacy</a><a href="#sheets-add-on">Google Sheets add-on</a><a href="#terms">Terms of use</a><a href="#cookies">Cookies</a><a href="/refund/">Refund and cancellation</a></p>
 </div></section>
 <div class="legal">
 <section id="company"><div class="wrap prose"><h2>Company details</h2>
@@ -79,6 +79,25 @@
   <p><b>How long we keep data.</b> Submitted tax and registration identifiers are not stored. The free-check counter for each hashed IP address is kept for two days. A conversion record, which stops the same purchase being reported to Google Ads twice, is kept for 90 days. Purchase and credit records have no fixed expiry in our systems. We keep them while the API key has credits and as needed to provide the service.</p>
   <p><b>Access and deletion.</b> To ask for access to, correction of, or deletion of information we hold about you in connection with the Global Tax ID Validator, email <a href="mailto:support@policyworks.com.au">support@policyworks.com.au</a>.</p>
   <p><b>Your rights.</b> Where the GDPR applies, you can ask to access, correct or erase your personal data, restrict processing or receive a portable copy where applicable. You can withdraw consent at any time, object to processing under Article 21 where applicable, and complain to a supervisory authority. Email <a href="mailto:steve@policyworks.com.au">steve@policyworks.com.au</a> to make a request.</p>
+  <h3 id="sheets-add-on" style="scroll-margin-top:90px">PolicyWorks Tax ID Checker for Google Sheets</h3>
+  <p>This part of the privacy notice covers the PolicyWorks Tax ID Checker add-on for Google Sheets, provided by PolicyWorks Pty Ltd.</p>
+  <p><b>Google permissions.</b> The add-on asks for three permissions:</p>
+  <ul>
+    <li><b>The current spreadsheet</b> (spreadsheets.currentonly). The add-on reads the ID column you choose, the headings in row 1 and the cells where results will go. It writes results into eight columns and labels those columns so that Clear results can find them. It cannot open your other spreadsheets or files.</li>
+    <li><b>Connecting to an external service</b> (script.external_request). The add-on sends the IDs you select to the PolicyWorks checking service at tax-id-api.steve-cc1.workers.dev and receives the results. It is set to contact that address only.</li>
+    <li><b>Showing a sidebar</b> (script.container.ui). The add-on shows its controls, preview, settings and help in a sidebar, and asks you to confirm before it clears results.</li>
+  </ul>
+  <p><b>Data sent to our service.</b> Nothing is sent until you preview a check and choose Confirm and check. The add-on then sends the IDs in the rows you chose, and the ID type if you picked one. For free checks it also sends a hashed user code, made from a temporary user key that Google gives the add-on. If you have saved an API key, it sends that key instead of the user code. It does not send the rest of your spreadsheet, and it does not ask Google for your name or email address.</p>
+  <p><b>What we keep.</b> We check the IDs in memory and do not write them to our logs or storage. The results go into your spreadsheet and stay there until you clear them. To run the service, we keep:</p>
+  <ul>
+    <li><b>Free checks:</b> daily counts against your hashed user code and a hash of the IP address the request comes from. These expire two days after the last check counted.</li>
+    <li><b>Refund records:</b> a random request number, the date or time, the number of checks, and the hashed codes for that check. We use them to give a check back if our service fails. Records more than two days old are deleted when a later check is recorded.</li>
+    <li><b>Paid checks:</b> a hash of your API key, a hash of the Stripe Checkout Session ID, the credits you bought, and your credit balances as they change. These have no fixed expiry. We keep them while the key has credits and as needed to provide the service.</li>
+  </ul>
+  <p><b>Your API key.</b> If you save a key, Google stores it in your own user settings for this add-on. Other people who use the same spreadsheet cannot see it through the add-on. It stays there until you choose Remove key in Settings.</p>
+  <p><b>How we use and share this data.</b> We use it only to run the checks you ask for, count usage and provide support. Cloudflare hosts the service and processes the data for us. We do not sell the data or use it for advertising, and the add-on has no analytics or advertising tags.</p>
+  <p><b>Limited Use.</b> The use of raw or derived user data received from Google Workspace APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+  <p><b>Your choices.</b> Use Clear results to remove the results from a sheet. Use Remove key in Settings to delete a saved key, and do this before you uninstall the add-on. You can withdraw the add-on's access at any time in your <a href="https://myaccount.google.com/permissions" rel="noopener">Google Account</a>. To ask a question, or to ask for access to or deletion of the data we hold, email <a href="mailto:support@policyworks.com.au">support@policyworks.com.au</a>.</p>
 </div></section>
 
 <section id="terms" class="alt"><div class="wrap prose"><h2>Terms of use</h2>
