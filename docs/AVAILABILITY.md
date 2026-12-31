@@ -96,6 +96,7 @@ Use these ids as keys under `listings`:
 | `saashub` | SaaSHub |
 | `alternativeto` | AlternativeTo |
 | `zapier` | Use in Zapier (invite-only for now) |
+| `odoo` | Odoo Apps |
 | `chrome-web-store` | Chrome Web Store |
 | `aws-marketplace` | AWS Marketplace |
 | `atlassian` | Atlassian Marketplace |

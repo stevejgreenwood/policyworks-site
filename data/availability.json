@@ -198,6 +198,15 @@
       "status": "pending"
     },
     {
+      "id": "odoo",
+      "name": "Odoo Apps",
+      "kind": "App directory",
+      "homepage": "https://apps.odoo.com/",
+      "mark": "Od",
+      "color": "#714B67",
+      "description": "PolicyWorks modules for Odoo 18 and 19, installed from the Odoo Apps store."
+    },
+    {
       "id": "chrome-web-store",
       "name": "Chrome Web Store",
       "kind": "App store",
@@ -636,6 +645,12 @@
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
+        },
+        "odoo": {
+          "url": "https://apps.odoo.com/apps/modules/19.0/policyworks_peppol_invoice_check",
+          "status": "manual_verified",
+          "manualVerifiedAt": "2026-12-31",
+          "manualSource": "Sales confirmed published. Verified in a browser on 31 Dec 2026. Odoo 18 and 19."
         }
       }
     },
@@ -1888,6 +1903,12 @@
           "httpStatus": 200,
           "method": "fetch",
           "reason": "200 OK"
+        },
+        "odoo": {
+          "url": "https://apps.odoo.com/apps/modules/19.0/policyworks_tax_id_contact_check",
+          "status": "manual_verified",
+          "manualVerifiedAt": "2026-12-31",
+          "manualSource": "Sales confirmed published. Verified in a browser on 31 Dec 2026. Odoo 18 and 19."
         }
       }
     },
