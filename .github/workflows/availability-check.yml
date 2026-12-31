@@ -1,0 +1,63 @@
+name: availability-check
+
+# Checks every listing in data/availability.json every six hours. Results are
+# committed only when something other than the timestamps changed (verified,
+# status, httpStatus, reason or method). Pages redeploys from main when that
+# commit lands.
+#
+# Loop protection: the results commit is a push by github-actions[bot] that
+# touches data/availability.json, so the job skips that push. Do not add
+# [skip ci] to the commit message: that would also stop the Pages build.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "data/availability.json"
+      - "scripts/check-availability.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: availability-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Playwright drives the Chrome that ships on ubuntu-latest (google-chrome
+      # on the PATH). It is installed outside the repo, so nothing is committed.
+      - name: Install playwright-core outside the repo
+        run: npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund playwright-core
+
+      - name: Check listings
+        env:
+          NODE_PATH: ${{ runner.temp }}/browser/node_modules
+        run: node scripts/check-availability.mjs
+
+      - name: Commit results if something other than timestamps changed
+        run: |
+          if git diff --quiet -- data/availability.json data/availability-check-report.json; then
+            echo "No change to verified, status, httpStatus, reason or method. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/availability.json data/availability-check-report.json
+          git commit -m "Update availability check results"
+          git push

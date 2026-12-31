@@ -1,0 +1,140 @@
+{
+  "runAt": "2026-12-31T05:34:26.689Z",
+  "listingsInFile": 232,
+  "checked": 227,
+  "verified": 224,
+  "shownOnSite": 224,
+  "failed": 3,
+  "skippedNoUrl": 5,
+  "browserChecked": 19,
+  "browserVerified": 16,
+  "autoPromoted": [],
+  "byChannel": {
+    "rapidapi": {
+      "listings": 3,
+      "verified": 3,
+      "shownOnSite": 3,
+      "browserChecked": 0,
+      "failures": []
+    },
+    "apify": {
+      "listings": 5,
+      "verified": 5,
+      "shownOnSite": 5,
+      "browserChecked": 0,
+      "failures": []
+    },
+    "n8n": {
+      "listings": 21,
+      "verified": 21,
+      "shownOnSite": 21,
+      "browserChecked": 0,
+      "failures": []
+    },
+    "postman": {
+      "listings": 59,
+      "verified": 59,
+      "shownOnSite": 59,
+      "browserChecked": 0,
+      "failures": []
+    },
+    "mcp-registry": {
+      "listings": 59,
+      "verified": 59,
+      "shownOnSite": 59,
+      "browserChecked": 0,
+      "failures": []
+    },
+    "glama": {
+      "listings": 59,
+      "verified": 59,
+      "shownOnSite": 59,
+      "browserChecked": 0,
+      "failures": []
+    },
+    "claude": {
+      "listings": 13,
+      "verified": 13,
+      "shownOnSite": 13,
+      "browserChecked": 13,
+      "failures": []
+    },
+    "cursor-directory": {
+      "listings": 3,
+      "verified": 2,
+      "shownOnSite": 2,
+      "browserChecked": 3,
+      "failures": [
+        {
+          "product": "P106",
+          "url": "https://cursor.directory/plugins/business-tax-id-validator",
+          "httpStatus": 200,
+          "reason": "content check failed: found \"Hidden from the directory\"; content check failed: found \"Flagged by the security agent\" (headless browser), redirected to grok-build.directory"
+        }
+      ]
+    },
+    "mcp-so": {
+      "listings": 2,
+      "verified": 2,
+      "shownOnSite": 2,
+      "browserChecked": 0,
+      "failures": []
+    },
+    "mcpservers-org": {
+      "listings": 1,
+      "verified": 1,
+      "shownOnSite": 1,
+      "browserChecked": 1,
+      "failures": []
+    },
+    "mcp-market": {
+      "listings": 3,
+      "verified": 0,
+      "shownOnSite": 0,
+      "browserChecked": 0,
+      "failures": []
+    },
+    "g2": {
+      "listings": 1,
+      "verified": 0,
+      "shownOnSite": 0,
+      "browserChecked": 0,
+      "failures": []
+    },
+    "capterra": {
+      "listings": 1,
+      "verified": 0,
+      "shownOnSite": 0,
+      "browserChecked": 0,
+      "failures": []
+    },
+    "saashub": {
+      "listings": 1,
+      "verified": 0,
+      "shownOnSite": 0,
+      "browserChecked": 1,
+      "failures": [
+        {
+          "product": "P103",
+          "url": "https://www.saashub.com/policyworks-peppol-e-invoice-validator",
+          "httpStatus": 200,
+          "reason": "content check failed: found \"Pending approval\" (headless browser)"
+        }
+      ]
+    },
+    "alternativeto": {
+      "listings": 1,
+      "verified": 0,
+      "shownOnSite": 0,
+      "browserChecked": 1,
+      "failures": [
+        {
+          "product": "P103",
+          "url": "https://alternativeto.net/software/policyworks-peppol-e-invoice-validator/about/",
+          "httpStatus": 404,
+          "reason": "404 not found on rendered page, not a pass"
+        }
+      ]
+    }
+  }
+}

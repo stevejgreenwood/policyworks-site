@@ -1,0 +1,4410 @@
+{
+  "_readme": [
+    "PolicyWorks availability data. The site reads this file in the browser, so there is no build step.",
+    "Add a listing: find the product under products, then add a key under its listings with the channel id, for example \"glama\", and set url and status. docs/AVAILABILITY.md has the full steps for Sales.",
+    "status is live, pending, unverified or manual_verified. The site shows a listing when status is live and verified is true, or when status is manual_verified and manualVerifiedAt is set.",
+    "Hints (all optional): checkUrl is fetched instead of url. mustContain and mustNotContain are case-insensitive text checks on the body. titleMustContain and titleMustNotEqual check the page title. verify npm-registry checks the npm registry JSON instead of the npm page. autoPromote true sets a pending listing to live once it verifies.",
+    "Plain fetches that get 403, 429 or a bot challenge are retried in headless Chrome. Those results carry method \"browser\".",
+    "Fields verified, checkedAt, httpStatus, method and reason are written by scripts/check-availability.mjs. Do not edit them by hand.",
+    "Channel-level checks apply to every listing in that channel unless the listing sets its own value.",
+    "Direct is always shown from each product's own page when direct is true. Products sold on another channel only set direct to false."
+  ],
+  "schemaVersion": 1,
+  "lastChecked": "2026-12-31T05:34:26.689Z",
+  "channels": [
+    {
+      "id": "direct",
+      "name": "Direct (Stripe)",
+      "kind": "Direct",
+      "homepage": null,
+      "mark": "D",
+      "color": "#0B6B4F",
+      "description": "Buy from PolicyWorks through each tool's own page. Checkout runs through Stripe, with prices in US dollars."
+    },
+    {
+      "id": "rapidapi",
+      "name": "RapidAPI",
+      "kind": "API marketplace",
+      "homepage": "https://rapidapi.com/",
+      "mark": "R",
+      "color": "#1F4E79",
+      "description": "Discover and call selected PolicyWorks APIs on the RapidAPI marketplace.",
+      "checks": {
+        "mustContain": [
+          "PolicyWorks"
+        ],
+        "mustNotContain": [
+          "API not found",
+          "NEXT_REDIRECT"
+        ]
+      }
+    },
+    {
+      "id": "apify",
+      "name": "Apify Store",
+      "kind": "Actor marketplace",
+      "homepage": "https://apify.com/",
+      "mark": "A",
+      "color": "#0A5A43",
+      "description": "Run PolicyWorks data actors on the Apify platform, priced per row, page or audit."
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "kind": "Package registry",
+      "homepage": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+      "mark": "n8",
+      "color": "#5B3A78",
+      "description": "Community nodes for n8n workflow automation, published as the npm package n8n-nodes-policyworks."
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "kind": "API network",
+      "homepage": "https://www.postman.com/",
+      "mark": "P",
+      "color": "#7A3E00",
+      "description": "Run and test PolicyWorks rules and compliance APIs in one public Postman collection.",
+      "checks": {
+        "mustContain": [
+          "PolicyWorks"
+        ]
+      }
+    },
+    {
+      "id": "mcp-registry",
+      "name": "Official MCP Registry",
+      "kind": "Official registry",
+      "homepage": "https://registry.modelcontextprotocol.io/",
+      "mark": "MR",
+      "color": "#2B3A33",
+      "description": "Official MCP Registry entries for PolicyWorks MCP servers used by AI clients and agents."
+    },
+    {
+      "id": "glama",
+      "name": "Glama",
+      "kind": "MCP directory",
+      "homepage": "https://glama.ai/",
+      "mark": "G",
+      "color": "#0B6B4F",
+      "description": "MCP connector listings on Glama for AI agent builders and platform teams."
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "kind": "AI assistant directory",
+      "homepage": "https://claude.ai/",
+      "mark": "Cl",
+      "color": "#A3482A",
+      "description": "Connect PolicyWorks tools to Claude from the Claude Connectors directory.",
+      "checks": {
+        "mustContain": [
+          "PolicyWorks"
+        ],
+        "titleMustNotEqual": "Claude"
+      }
+    },
+    {
+      "id": "cursor-directory",
+      "name": "Cursor Directory",
+      "kind": "Developer directory",
+      "homepage": null,
+      "mark": "Cu",
+      "color": "#374151",
+      "description": "Plugins for development teams that work in Cursor."
+    },
+    {
+      "id": "mcp-so",
+      "name": "mcp.so",
+      "kind": "MCP directory",
+      "homepage": "https://mcp.so/",
+      "mark": "M",
+      "color": "#6B2D3F",
+      "description": "MCP server listings on mcp.so for teams evaluating AI tooling.",
+      "checks": {
+        "mustNotContain": [
+          "Page Not Found"
+        ]
+      }
+    },
+    {
+      "id": "mcpservers-org",
+      "name": "MCP Servers",
+      "kind": "MCP directory",
+      "homepage": "https://mcpservers.org/",
+      "mark": "MS",
+      "color": "#4B5320",
+      "description": "MCP server catalogue listing for the PolicyWorks eInvoice QA API."
+    },
+    {
+      "id": "mcp-market",
+      "name": "MCP Market",
+      "kind": "MCP marketplace",
+      "homepage": null,
+      "mark": "MM",
+      "color": "#1E3A5F",
+      "description": "MCP server listings on MCP Market for teams buying AI tools."
+    },
+    {
+      "id": "g2",
+      "name": "G2",
+      "kind": "Review site",
+      "homepage": null,
+      "mark": "G2",
+      "color": "#8A2A1F",
+      "description": "Software reviews and comparisons on G2 for procurement and operations teams."
+    },
+    {
+      "id": "capterra",
+      "name": "Capterra",
+      "kind": "Review site",
+      "homepage": null,
+      "mark": "C",
+      "color": "#003D5C",
+      "description": "Software listings and comparisons on Capterra for business buyers."
+    },
+    {
+      "id": "saashub",
+      "name": "SaaSHub",
+      "kind": "Review site",
+      "homepage": "https://www.saashub.com/",
+      "mark": "SH",
+      "color": "#2C5F2D",
+      "description": "Software alternatives and comparisons on SaaSHub for buyers evaluating tools.",
+      "checks": {
+        "mustNotContain": [
+          "Page Not Found",
+          "Pending approval"
+        ]
+      }
+    },
+    {
+      "id": "alternativeto",
+      "name": "AlternativeTo",
+      "kind": "Review site",
+      "homepage": "https://alternativeto.net/",
+      "mark": "AT",
+      "color": "#5A4A00",
+      "description": "Software alternatives and comparisons on AlternativeTo for technical buyers."
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "kind": "App directory",
+      "homepage": null,
+      "mark": "Z",
+      "color": "#8A3B00",
+      "description": "Zapier integrations for no-code workflow automation.",
+      "status": "pending"
+    },
+    {
+      "id": "chrome-web-store",
+      "name": "Chrome Web Store",
+      "kind": "App store",
+      "homepage": null,
+      "mark": "CW",
+      "color": "#1B5E20",
+      "description": "Chrome extensions for checks inside the browser, for operations and finance teams.",
+      "status": "pending"
+    },
+    {
+      "id": "aws-marketplace",
+      "name": "AWS Marketplace",
+      "kind": "Cloud marketplace",
+      "homepage": null,
+      "mark": "AWS",
+      "color": "#232F3E",
+      "description": "AWS Marketplace listings so AWS customers can buy through their existing AWS account.",
+      "status": "pending"
+    },
+    {
+      "id": "atlassian",
+      "name": "Atlassian Marketplace",
+      "kind": "App marketplace",
+      "homepage": null,
+      "mark": "At",
+      "color": "#0747A6",
+      "description": "Atlassian Marketplace apps for teams that work in Jira and Confluence.",
+      "status": "pending"
+    }
+  ],
+  "products": [
+    {
+      "slug": "ato-invoice",
+      "code": "P101",
+      "name": "ATO Tax Invoice Checker API",
+      "family": "invoices-tax",
+      "price": "From US$19",
+      "description": "Checks Australian tax invoices against ATO GST tax invoice requirements, ABN format rules and rounding checks before they are sent or lodged.",
+      "page": "https://ato-invoice.policyworks.com.au/",
+      "direct": true,
+      "listings": {
+        "rapidapi": {
+          "url": "https://rapidapi.com/policyworks-policyworks-default/api/ato-tax-invoice-checker-api-by-policyworks2",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        },
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fato-tax-invoice-checker/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/ato-tax-invoice-checker"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/ato-tax-invoice-checker",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "cursor-directory": {
+          "url": "https://cursor.directory/plugins/ato-tax-invoice-checker",
+          "status": "live",
+          "mustContain": [
+            "ATO Tax Invoice Checker"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 429 bot challenge (Vercel), content checks passed, redirected to grok-build.directory"
+        },
+        "mcp-so": {
+          "url": "https://mcp.so/servers/ato-tax-invoice-checker",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-market": {
+          "status": "pending",
+          "verified": false,
+          "checkedAt": null,
+          "httpStatus": null,
+          "reason": "Not checked yet"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/ato-tax-invoice-checker",
+          "status": "live",
+          "titleMustContain": "ATO Tax Invoice Checker",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "clinical",
+      "code": "P81",
+      "name": "Clinical and Regulatory Milestone Ledger",
+      "family": "change-tracking",
+      "price": "US$249/mo",
+      "description": "Weekly clinical and regulatory milestone ledger tracking Phase 3 trial catalysts, trial updates, FDA drug approvals and supplemental approvals from ClinicalTrials.gov and openFDA Drugs@FDA.",
+      "page": "https://clinical.policyworks.com.au/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "de-einvoice-2027",
+      "code": null,
+      "name": "Germany 2027 E-Invoice Validator (XRechnung & ZUGFeRD)",
+      "family": "invoices-tax",
+      "price": "US$29 batch / US$12/mo",
+      "description": "Checks German XRechnung, ZUGFeRD and Factur-X e-invoices in batches of up to 250 against EN 16931 and 2027 B2B mandate rules, flagging errors before submission.",
+      "page": "https://peppol.policyworks.com.au/de-einvoice-2027",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "peppol",
+      "code": "P103",
+      "name": "Global Peppol, UBL 2.1 and EN 16931 E-Invoice API",
+      "family": "invoices-tax",
+      "price": "From US$19",
+      "description": "Validates Peppol BIS 3.0, UBL 2.1, EN 16931, CII XML, ZUGFeRD and Factur-X e-invoices for missing fields and rule failures before transmission.",
+      "page": "https://peppol.policyworks.com.au/",
+      "direct": true,
+      "listings": {
+        "rapidapi": {
+          "url": "https://rapidapi.com/StevenGreenwood/api/policyworks-peppol-ubl-2-1-en-16931-e-invoice-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        },
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Feinvoice-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/einvoice-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/einvoice-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "cursor-directory": {
+          "url": "https://cursor.directory/plugins/peppol-e-invoice-validator",
+          "status": "live",
+          "mustContain": [
+            "Peppol E-Invoice Validator"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 429 bot challenge (Vercel), content checks passed, redirected to grok-build.directory"
+        },
+        "mcp-so": {
+          "url": "https://mcp.so/servers/peppol-e-invoice-validator",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcpservers-org": {
+          "url": "https://mcpservers.org/servers/stevejgreenwood/policyworks-mcp-catalog",
+          "status": "live",
+          "mustContain": [
+            "PolicyWorks eInvoice QA API"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 403 bot challenge (Cloudflare), content checks passed"
+        },
+        "mcp-market": {
+          "status": "pending",
+          "verified": false,
+          "checkedAt": null,
+          "httpStatus": null,
+          "reason": "Not checked yet"
+        },
+        "g2": {
+          "status": "pending",
+          "verified": false,
+          "checkedAt": null,
+          "httpStatus": null,
+          "reason": "Not checked yet"
+        },
+        "capterra": {
+          "status": "pending",
+          "verified": false,
+          "checkedAt": null,
+          "httpStatus": null,
+          "reason": "Not checked yet"
+        },
+        "saashub": {
+          "url": "https://www.saashub.com/policyworks-peppol-e-invoice-validator",
+          "status": "pending",
+          "mustNotContain": [
+            "Page Not Found",
+            "Pending approval"
+          ],
+          "verified": false,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "content check failed: found \"Pending approval\" (headless browser)"
+        },
+        "alternativeto": {
+          "url": "https://alternativeto.net/software/policyworks-peppol-e-invoice-validator/about/",
+          "status": "unverified",
+          "verified": false,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 404,
+          "method": "browser",
+          "reason": "404 not found on rendered page, not a pass"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/peppol-e-invoice-validator",
+          "status": "live",
+          "titleMustContain": "Peppol E-Invoice Validator",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "sanctions",
+      "code": "P77",
+      "name": "Sanctions and Export List Change Ledger",
+      "family": "change-tracking",
+      "price": "US$199/mo",
+      "description": "Machine-readable weekly sanctions and export-control change ledger across US Treasury OFAC, US Commerce BIS/ITA CSL, and UK FCDO/OFSI. PII-stripped, formula-safe CSV and JSON.",
+      "page": "https://sanctions.policyworks.com.au/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "settlement",
+      "code": "P74",
+      "name": "Settlement Fee Inspector",
+      "family": "platforms-partners",
+      "price": "US$199/mo",
+      "description": "Settlement Fee Inspector audits Amazon, Shopify and Stripe settlement reports against effective-dated rate cards, flags fee overcharges and exports claim packets. US$199/mo.",
+      "page": "https://settlement.policyworks.com.au/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        }
+      }
+    },
+    {
+      "slug": "uae-pint-ae",
+      "code": null,
+      "name": "UAE PINT AE E-Invoice Validator",
+      "family": "invoices-tax",
+      "price": "US$29/release",
+      "description": "Compares UAE PINT AE e-invoices before and after an ERP connector release against Peppol BIS and FTA rules, with a plain-English regression diff.",
+      "page": "https://peppol.policyworks.com.au/uae-pint-ae",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "feed-qa-api",
+      "code": "P119",
+      "name": "Feed QA API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "For exporters in China and brands selling globally. Find listing issues, invalid barcodes and missing market details across Google Merchant Center, Amazon and Shopify.",
+      "page": "https://feed-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Ffeed-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/feed-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/feed-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/policyworks-feed-qa",
+          "status": "live",
+          "titleMustContain": "PolicyWorks Feed QA",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "airworthiness",
+      "code": "P80",
+      "name": "Airworthiness Directive Change Brief",
+      "family": "change-tracking",
+      "price": "US$179/mo",
+      "description": "Weekly verified 14 CFR Part 39 FAA AD change ledger for executive aviation compliance.",
+      "page": "https://airworthiness.policyworks.com.au/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "border-watch",
+      "code": "P88",
+      "name": "Border Refusal and Residue Watch",
+      "family": "change-tracking",
+      "price": "US$249/mo",
+      "description": "Weekly food import intelligence: Australian, US and UK border refusals, contaminant findings and maximum residue limit rulemaking, matched and severity flagged for exporters and importers.",
+      "page": "https://border-watch.policyworks.com.au/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "cac-payback",
+      "code": "P65",
+      "name": "CAC Payback Reconciliation",
+      "family": "platforms-partners",
+      "price": "US$199/mo",
+      "description": "Server-rendered deal and cohort payback reconciliation, gross margin sensitivity controls, exception queues, and SHA-256 audit snapshots connected via read-only HubSpot OAuth.",
+      "page": "https://cac-payback.policyworks.com.au/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "cash-vest",
+      "code": "P69",
+      "name": "Cash Vest Commission",
+      "family": "platforms-partners",
+      "price": "US$249/mo",
+      "description": "Cash-Collected Commission and Clawback Ledger for HubSpot.",
+      "page": "https://cash-vest.policyworks.com.au/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "renewal-uplift",
+      "code": "P64",
+      "name": "Renewal Uplift Ledger",
+      "family": "platforms-partners",
+      "price": "US$149/mo",
+      "description": "Server-rendered contract-year uplift proofs, CPI cap and floor checks, ARR waterfall attribution, and tamper-evident SHA-256 forecast snapshots connected via read-only HubSpot OAuth.",
+      "page": "https://renewal-uplift.policyworks.com.au/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "access-journey-replay",
+      "code": "P13",
+      "name": "Access Journey Replay",
+      "family": "platforms-partners",
+      "price": "US$149/mo",
+      "description": "Keyboard access journey replay for Shopify storefronts: scores each journey stage, compares a preview theme against the published theme, and flags theme regressions before you.",
+      "page": "https://access-journey-replay.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "account-hierarchy-rollup-guard",
+      "code": "P66",
+      "name": "Account Hierarchy Rollup Guard",
+      "family": "platforms-partners",
+      "price": "US$129/mo",
+      "description": "Detect circular parent links, orphaned subsidiaries, and territory owner drift before quarterly board reporting with read-only HubSpot OAuth and SHA-256 audit chains.",
+      "page": "https://account-hierarchy-rollup-guard.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "agent-checkout-replay",
+      "code": "P11",
+      "name": "Agent Checkout Replay",
+      "family": "platforms-partners",
+      "price": "US$129/mo",
+      "description": "Checkout readiness workbench that compares one test basket across five markets and five agent profiles, from capability discovery to checkout handoff, with a market-by-journey dashboard.",
+      "page": "https://agent-checkout-replay.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "ai-ingestion-qa",
+      "code": "P09",
+      "name": "AI Ingestion QA",
+      "family": "workflow-developer",
+      "price": "US$49/mo",
+      "description": "RAG document preflight gate that audits documents before embedding: blocks PII, prompt injection and broken chunks in Markdown, HTML, JSONL and chunked knowledge bases, scores every.",
+      "page": "https://ai-ingestion-qa.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "api-contract-api",
+      "code": "P140",
+      "name": "API Contract API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Lint OpenAPI contracts, find breaking changes, validate JSON payloads and generate seeded mocks. Submitted contracts and payloads are processed without retention.",
+      "page": "https://api-contract-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fapi-contract-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/api-contract-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/api-contract-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "au-invoice-preflight",
+      "code": "P04",
+      "name": "AU Invoice Preflight",
+      "family": "invoices-tax",
+      "price": "US$0.04/row",
+      "description": "Check Australian tax invoices for ATO fields, GST errors, ABN/ACN checksums and Peppol routing, with a fix for every issue. US$0.04 per row.",
+      "page": "https://apify.com/policyworks/au-invoice-preflight",
+      "direct": false,
+      "listings": {
+        "apify": {
+          "url": "https://apify.com/policyworks/au-invoice-preflight",
+          "status": "live",
+          "checkUrl": "https://api.apify.com/v2/acts/policyworks~au-invoice-preflight",
+          "mustContain": [
+            "au-invoice-preflight"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "ausgeo-crosswalk",
+      "code": "P139",
+      "name": "AusGeo Crosswalk: Australian Postcode, LGA and SA2 Geo Crosswalk",
+      "family": "workflow-developer",
+      "price": "US$0.002/row",
+      "description": "Convert Australian postcodes, suburbs, LGAs and SA2 areas, and map ASGS 2021 to 2026 boundaries, with population or area weights. US$0.002 per row.",
+      "page": "https://apify.com/policyworks/ausgeo-crosswalk",
+      "direct": false,
+      "listings": {
+        "apify": {
+          "url": "https://apify.com/policyworks/ausgeo-crosswalk",
+          "status": "live",
+          "checkUrl": "https://api.apify.com/v2/acts/policyworks~ausgeo-crosswalk",
+          "mustContain": [
+            "ausgeo-crosswalk"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "austender-contracts",
+      "code": "P114",
+      "name": "AusTender Government Contract and Rebid Scraper",
+      "family": "change-tracking",
+      "price": "US$0.005/row",
+      "description": "Find Australian Government contract awards on AusTender by supplier, agency, ABN, keyword, value or end date. Structured OCDS rows. US$0.005 per record.",
+      "page": "https://apify.com/policyworks/austender-contracts",
+      "direct": false,
+      "listings": {
+        "apify": {
+          "url": "https://apify.com/policyworks/austender-contracts",
+          "status": "live",
+          "checkUrl": "https://api.apify.com/v2/acts/policyworks~austender-contracts",
+          "mustContain": [
+            "austender-contracts"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "sanctions-match-api",
+      "code": "P109",
+      "name": "B2B Counterparty Name and High-Risk Jurisdiction Screening API",
+      "family": "change-tracking",
+      "price": "From US$19",
+      "description": "Deterministic fuzzy name normaliser, legal-suffix stripper, transliteration canonicaliser, and FATF/OFAC/EU/UK/AU high-risk jurisdiction pre-screen API for global B2B onboarding agents.",
+      "page": "https://sanctions-match-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fsanctions-match-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/sanctions-match-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/sanctions-match-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "b2b-quote-margin-guard",
+      "code": "P92",
+      "name": "B2B Quote Margin Guard",
+      "family": "platforms-partners",
+      "price": "US$179/mo",
+      "description": "Wholesale quote profitability and approvals for Shopify B2B: landed-margin waterfall, quantity-break simulator, floor breach and margin leak flags, approvals and draft order.",
+      "page": "https://b2b-quote-margin-guard.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "bank-recon-api",
+      "code": "P129",
+      "name": "Bank Recon API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Parse camt.053, MT940, OFX/QFX and CSV. Screen invoices for duplicates and match them to bank transactions.",
+      "page": "https://bank-recon-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        },
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fbank-recon-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/bank-recon-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/bank-recon-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "battery-patent-lapse-radar",
+      "code": "P21",
+      "name": "Battery Patent Lapse Radar",
+      "family": "change-tracking",
+      "price": "US$59/mo",
+      "description": "Weekly US battery patent lapse intelligence from PolicyWorks.",
+      "page": "https://battery-patent-lapse-radar.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "bundle-freight-lab",
+      "code": "P57",
+      "name": "Bundle Freight Lab",
+      "family": "platforms-partners",
+      "price": "US$129/mo",
+      "description": "Bundle freight analysis for Shopify stores: compares order subtotals against parcel volume to test bundle and free-shipping thresholds, with formula-safe CSV and audit JSON exports.",
+      "page": "https://bundle-freight-lab.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "carbon-disclosure-rule-watch",
+      "code": "P82",
+      "name": "Carbon and Disclosure Rule Watch",
+      "family": "change-tracking",
+      "price": "US$149/mo",
+      "description": "Replace US$20,000 to US$60,000/yr legacy ESG terminals with automated, machine-readable feeds tracking EU EUR-Lex and US Federal Register climate rules.",
+      "page": "https://carbon-disclosure-rule-watch.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "catalog-link-watch",
+      "code": "P03",
+      "name": "Catalog Link Watch",
+      "family": "platforms-partners",
+      "price": "US$9/mo",
+      "description": "Weekly checks of up to 250 storefront URLs that flag new broken links, redirect chains, canonical mismatches and noindex changes.",
+      "page": "https://catalog-link-watch.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "checkout-friction-studio",
+      "code": "P90",
+      "name": "Checkout Friction Studio",
+      "family": "platforms-partners",
+      "price": "US$129/mo",
+      "description": "Checkout friction analysis for Shopify stores: six-step checkout funnel and coverage by country, device and gateway, gateway decline triage, and a recovery priority simulator with.",
+      "page": "https://checkout-friction-studio.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "clause-change-preflight",
+      "code": "P25",
+      "name": "Clause Change Preflight",
+      "family": "change-tracking",
+      "price": "US$99/mo",
+      "description": "See exactly what changed in a revised contract before it reaches approval.",
+      "page": "https://clause-change-preflight.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        }
+      }
+    },
+    {
+      "slug": "clean-page-extractor",
+      "code": "P150",
+      "name": "Clean Page Extractor: Web Page to Markdown for LLMs and RAG",
+      "family": "workflow-developer",
+      "price": "US$0.005/page",
+      "description": "Turn public web pages into clean, LLM-ready Markdown plus JSON metadata, headings, tables and links for RAG and AI agents. US$0.005 per page.",
+      "page": "https://apify.com/policyworks/clean-page-extractor",
+      "direct": false,
+      "listings": {
+        "apify": {
+          "url": "https://apify.com/policyworks/clean-page-extractor",
+          "status": "live",
+          "checkUrl": "https://api.apify.com/v2/acts/policyworks~clean-page-extractor",
+          "mustContain": [
+            "clean-page-extractor"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "company-domain-provenance",
+      "code": "P34",
+      "name": "Company Domain Provenance",
+      "family": "platforms-partners",
+      "price": "US$99/mo",
+      "description": "PolicyWorks Company data quality Workbench Provenance Duplicates CRM card Change journal Sample workspace HUBSPOT COMPANY RECORDS Company Domain Provenance See where a company.",
+      "page": "https://company-domain-provenance.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "contract-qa-api",
+      "code": "P138",
+      "name": "Contract QA API",
+      "family": "change-tracking",
+      "price": "From US$19",
+      "description": "Screen B2B contracts and DPAs, calculate cancellation deadlines, and generate fallback clauses through REST or MCP. Submitted contract and DPA text is never stored.",
+      "page": "https://contract-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fcontract-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/contract-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/contract-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "credit-liability-close",
+      "code": "P54",
+      "name": "Credit Liability Close",
+      "family": "platforms-partners",
+      "price": "US$149/mo",
+      "description": "Deferred revenue and gift card redemption engine: reconciles deferred gift card and store credit liabilities against general ledger control accounts by period and currency, with.",
+      "page": "https://credit-liability-close.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "cross-market-recall-ledger",
+      "code": "P79",
+      "name": "Cross-Market Recall Ledger",
+      "family": "change-tracking",
+      "price": "US$99/mo",
+      "description": "Filter live official recall records across global markets in real time.",
+      "page": "https://cross-market-recall-ledger.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "deal-evidence-discount-guard",
+      "code": "P35",
+      "name": "Deal Evidence and Discount Guard",
+      "family": "platforms-partners",
+      "price": "",
+      "description": "Validates B2B deal evidence and discount approvals against internal pricing and approval rules before quotes are issued.",
+      "page": "https://deal-evidence-discount-guard.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "deal-filing-delta",
+      "code": "P47",
+      "name": "Deal Filing Delta",
+      "family": "change-tracking",
+      "price": "US$99/mo",
+      "description": "Deal Filing Delta API docs Subscribe SEC EDGAR / WEEKLY INTELLIGENCE Deal Filing Delta Weekly SEC EDGAR M&A and Capital-Raise Amendment Diff Intelligence.",
+      "page": "https://deal-filing-delta.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "device-recall-exposure-ledger",
+      "code": "P23",
+      "name": "Device Recall Exposure Ledger",
+      "family": "change-tracking",
+      "price": "US$89/mo",
+      "description": "Interactive sample · Synthetic demonstration data. Firms, identifiers, dates and recall details are illustrative. Verify actual recalls with FDA.",
+      "page": "https://device-recall-exposure-ledger.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "dispute-evidence-ledger",
+      "code": "P12",
+      "name": "Dispute Evidence Ledger",
+      "family": "platforms-partners",
+      "price": "US$179/mo",
+      "description": "Standalone chargeback evidence workbench for risk and finance teams: reason-code evidence checklists and case ledger, usable directly or connected to Shopify, with flat monthly.",
+      "page": "https://dispute-evidence-ledger.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "dockerfile-qa-api",
+      "code": "P157",
+      "name": "Dockerfile Supply-Chain Security and Layer Efficiency Linter API",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Deterministic Dockerfile auditor flagging root USER, unpinned :latest base images, hardcoded secrets/ENV tokens, curl-pipe-sh anti-patterns, and cache-busting layer order.",
+      "page": "https://dockerfile-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fdockerfile-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/dockerfile-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/dockerfile-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "duplicate-payment-replay",
+      "code": "P26",
+      "name": "Duplicate Payment Replay",
+      "family": "platforms-partners",
+      "price": "US$119/mo",
+      "description": "Automated B2B checking and reporting tool for Duplicate Payment Replay, with clear rules, structured output and upfront pricing.",
+      "page": "https://duplicate-payment-replay.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        }
+      }
+    },
+    {
+      "slug": "enforcement-action-ledger",
+      "code": "P48",
+      "name": "Enforcement Action Ledger",
+      "family": "change-tracking",
+      "price": "US$119/mo",
+      "description": "Enforcement Action Ledger Sample CSV Subscribe · US$119/month Weekly regulatory intelligence Enforcement Action Ledger Track enforcement actions across four regulators.",
+      "page": "https://enforcement-action-ledger.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "gpsr-eu-api",
+      "code": "P116",
+      "name": "EU GPSR Product Safety Listing and Label Completeness QA API",
+      "family": "change-tracking",
+      "price": "From US$19",
+      "description": "Deterministic EU General Product Safety Regulation (EU 2023/988) listing completeness, EU Responsible Person fields, warning-language and traceability QA API for US/UK/CN/JP/AU exporters.",
+      "page": "https://gpsr-eu-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fgpsr-eu-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/gpsr-eu-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/gpsr-eu-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "exemption-certificate-renewal",
+      "code": "P98",
+      "name": "Exemption Certificate Renewal",
+      "family": "invoices-tax",
+      "price": "US$129/mo",
+      "description": "Exemption Certificate Renewal State-by-State Sales Tax Exemption & Resale Renewal Queue for Make, Zapier, and n8n.",
+      "page": "https://exemption-certificate-renewal.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        }
+      }
+    },
+    {
+      "slug": "federal-rebid-subaward-watch",
+      "code": "P76",
+      "name": "Federal Rebid and Subaward Watch",
+      "family": "change-tracking",
+      "price": "US$149/mo",
+      "description": "Weekly US Federal prime rebid intelligence and subaward monitoring feed for GovCon business development and capture teams.",
+      "page": "https://federal-rebid-subaward-watch.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "federal-rebid-watch",
+      "code": "P05",
+      "name": "Federal Rebid Watch",
+      "family": "change-tracking",
+      "price": "US$29/mo",
+      "description": "PolicyWorks Subscription Federal Rebid Watch Track Australian Government ICT contract expiries and plan your next bid.",
+      "page": "https://federal-rebid-watch.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "freight-lane-change-ledger",
+      "code": "P50",
+      "name": "Freight Lane Change Ledger",
+      "family": "change-tracking",
+      "price": "US$79/mo",
+      "description": "Track waterway disruptions and customs duty changes that affect the same freight corridor.",
+      "page": "https://freight-lane-change-ledger.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "fx-payout-bridge",
+      "code": "P70",
+      "name": "FX Payout Bridge",
+      "family": "platforms-partners",
+      "price": "US$99/mo",
+      "description": "Select a waterfall step to inspect leg metadata.",
+      "page": "https://fx-payout-bridge.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        }
+      }
+    },
+    {
+      "slug": "pack-dim-api",
+      "code": "P124",
+      "name": "Global 3D Cartonization, Courier DIM Weight and Container Load Planner API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Pack orders in 3D, estimate dimensional shipping weight and FBA tiers, and calculate how many cartons fit a pallet or sea container.",
+      "page": "https://pack-dim-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fpack-dim-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/pack-dim-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/pack-dim-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "address-qa-api",
+      "code": "P123",
+      "name": "Global Address, Postal Code and Courier Label QA API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Check postal codes in 45 countries and catch address and label issues before you book a shipment.",
+      "page": "https://address-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Faddress-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/address-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/address-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "sql-guard-api",
+      "code": "P144",
+      "name": "Global AI-Agent SQL Guardrail, Linter and Dialect Translator API + MCP",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Check policies, catch costly query patterns, translate common syntax and format SQL across six dialects. Submitted SQL is never logged or stored by this service.",
+      "page": "https://sql-guard-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        },
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fsql-guard-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/sql-guard-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/sql-guard-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "webhook-qa-api",
+      "code": "P143",
+      "name": "Global AI-Agent Webhook QArail, Linter and Dialect Translator API + MCP",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Verify signatures, generate test headers, audit receiver URLs and calculate retry schedules.",
+      "page": "https://webhook-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fwebhook-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/webhook-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/webhook-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "lead-hygiene-api",
+      "code": "P127",
+      "name": "Global B2B Email, Domain and Phone Hygiene API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Check contact data before it enters your sign-up forms, CRM or agent workflows. Use the API or connect via MCP.",
+      "page": "https://lead-hygiene-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Flead-hygiene-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/lead-hygiene-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/lead-hygiene-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "bank-id-api",
+      "code": "P128",
+      "name": "Global Bank and Payment Identifier Validator API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Check and normalise 11 identifier types for local payments, cross-border wires and entity records. Submitted banking identifiers are never logged or stored.",
+      "page": "https://bank-id-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fbank-id-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/bank-id-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/bank-id-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "tax-id-api",
+      "code": "P106",
+      "name": "Global Business Tax ID and Company Registration Validator API",
+      "family": "invoices-tax",
+      "price": "From US$19",
+      "description": "Check and normalise 14 tax and company registration identifier types across the EU and nine other countries. Submitted tax and registration identifiers are never logged or stored.",
+      "page": "https://tax-id-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "rapidapi": {
+          "url": "https://rapidapi.com/policyworks-policyworks-default/api/global-tax-id-validator-api-by-policyworks",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Ftax-id-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/tax-id-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/tax-id-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "cursor-directory": {
+          "url": "https://cursor.directory/plugins/business-tax-id-validator",
+          "status": "pending",
+          "mustNotContain": [
+            "Hidden from the directory",
+            "Flagged by the security agent"
+          ],
+          "verified": false,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "content check failed: found \"Hidden from the directory\"; content check failed: found \"Flagged by the security agent\" (headless browser), redirected to grok-build.directory"
+        },
+        "mcp-market": {
+          "status": "pending",
+          "verified": false,
+          "checkedAt": null,
+          "httpStatus": null,
+          "reason": "Not checked yet"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/policyworks-global-business-tax-id-and-company-reg",
+          "status": "live",
+          "titleMustContain": "PolicyWorks Global Business Tax ID and Company Registration Validator",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "cron-tz-api",
+      "code": "P147",
+      "name": "Global Cron, DST, Timezone Overlap and SLA Window API",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Forecast cron runs around daylight saving, find shared working hours and calculate SLA deadlines. Use the API, connect through MCP or try a calculation below.",
+      "page": "https://cron-tz-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fcron-tz-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/cron-tz-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/cron-tz-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "data-qa-api",
+      "code": "P145",
+      "name": "Global CSV, TSV and JSONL Data Profiler, Schema Inferrer and Drift Detector API + MCP",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Analyse inline data, check for drift and clean delimited files. Your input is processed in memory with zero retention.",
+      "page": "https://data-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fdata-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/data-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/data-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "privacy-qa-api",
+      "code": "P159",
+      "name": "Global Data Privacy Compliance Auditor",
+      "family": "change-tracking",
+      "price": "From US$19",
+      "description": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"} OpenAPI · Agent guide.",
+      "page": "https://privacy-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fprivacy-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/privacy-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/privacy-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "domain-intel-api",
+      "code": "P161",
+      "name": "Global Domain RDAP, Expiry, IDN Homograph and Brand Typosquatting API + MCP",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Check registration and expiry, audit internationalised domains, and spot candidate brand lookalikes.",
+      "page": "https://domain-intel-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fdomain-intel-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/domain-intel-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/domain-intel-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "edi-qa-api",
+      "code": "P108",
+      "name": "Global EDI X12 and UN/EDIFACT Validator, Parser and JSON Mapper API + MCP",
+      "family": "invoices-tax",
+      "price": "From US$19",
+      "description": "Parse X12 and UN/EDIFACT, verify control totals, generate acknowledgements and turn JSON purchase orders and invoices into EDI.",
+      "page": "https://edi-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fedi-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/edi-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/edi-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "mail-auth-api",
+      "code": "P162",
+      "name": "Global Email Deliverability and Domain Auth Auditor",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Audit domain email authentication, count SPF lookups and analyse raw email headers.",
+      "page": "https://mail-auth-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fmail-auth-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/mail-auth-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/mail-auth-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "finance-math-api",
+      "code": "P131",
+      "name": "Global Financial Math API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Deterministic loan, lease, cash-flow and bond calculations over REST and MCP.",
+      "page": "https://finance-math-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Ffinance-math-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/finance-math-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/finance-math-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "tariff-origin-api",
+      "code": "P113",
+      "name": "Global FTA Rules-of-Origin and Regional Value Content API",
+      "family": "change-tracking",
+      "price": "From US$19",
+      "description": "Deterministic Regional Value Content (RVC build-down/build-up/net-cost), tariff-shift (CC/CTH/CTSH) and FTA preference pre-qualifier for USMCA, EU-UK TCA, RCEP, CPTPP, AU-UK, and JP-EU.",
+      "page": "https://tariff-origin-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Ftariff-origin-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/tariff-origin-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/tariff-origin-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "barcode-qa-api",
+      "code": "P121",
+      "name": "Global GS1, Retail Barcode and Packaging Label QA API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Validate retail GTINs, UPC-E, ISBN, ISSN and shipping container codes. Parse GS1-128 labels and Digital Link URIs using the same API available to your catalogue tools.",
+      "page": "https://barcode-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fbarcode-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/barcode-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/barcode-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/policyworks-global-gs1-retail-barcode-and-packagin",
+          "status": "live",
+          "titleMustContain": "PolicyWorks Global GS1, Retail Barcode and Packaging Label QA",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "hs-code-api",
+      "code": "P110",
+      "name": "Global HS Code API",
+      "family": "change-tracking",
+      "price": "From US$19",
+      "description": "Check tariff code formats, find HS6 candidates and screen shipments for regulatory review.",
+      "page": "https://hs-code-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fhs-code-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/hs-code-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/hs-code-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/policyworks-global-hs-code",
+          "status": "live",
+          "titleMustContain": "PolicyWorks Global HS Code",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "tls-headers-api",
+      "code": "P154",
+      "name": "Global HTTP Security Headers, CSP and CORS Misconfiguration Auditor API + MCP",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Grade security headers, analyse CSP and CORS, and generate hardened configuration.",
+      "page": "https://tls-headers-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        },
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Ftls-headers-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/tls-headers-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/tls-headers-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "i18n-qa-api",
+      "code": "P148",
+      "name": "Global i18n, ICU MessageFormat, Pluralisation and Localisation QA API + MCP",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Audit translation bundles, check ICU plural branches and canonicalise locale tags.",
+      "page": "https://i18n-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fi18n-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/i18n-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/i18n-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "global-invoice-checker",
+      "code": "P102",
+      "name": "Global Invoice Checker API",
+      "family": "invoices-tax",
+      "price": "From US$9",
+      "description": "Check B2B invoices across seven jurisdictions and get a cited report for each requirement.",
+      "page": "https://global-invoice-checker.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fglobal-invoice-checker/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/global-invoice-checker"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/global-invoice-checker",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/policyworks-global-invoice-checker",
+          "status": "live",
+          "titleMustContain": "PolicyWorks Global Invoice Checker",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "iso20022-api",
+      "code": "P130",
+      "name": "Global ISO 20022 Payment Message Validator, Parser and Mapper API + MCP",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Validate and parse payment XML, generate credit transfer batches and reconcile bank statements through REST or MCP.",
+      "page": "https://iso20022-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fiso20022-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/iso20022-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/iso20022-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "auth-lint-api",
+      "code": "P153",
+      "name": "Global JWT, JWKS, OAuth 2.1 and OIDC Security Linter",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Check JSON Web Tokens, public key sets and OpenID Connect metadata for common security misconfigurations. Audit inputs are processed with zero retention.",
+      "page": "https://auth-lint-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        },
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fauth-lint-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/auth-lint-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/auth-lint-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "prompt-guard-api",
+      "code": "P152",
+      "name": "Global LLM Prompt-Injection, Unicode-Smuggling and Agent Guardrail API + MCP",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Scan prompts for injection, check model outputs for leaks and prepare untrusted documents for retrieval. Text is processed in memory on Cloudflare Workers.",
+      "page": "https://prompt-guard-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        },
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fprompt-guard-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/prompt-guard-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/prompt-guard-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "marketplace-margin-api",
+      "code": "P122",
+      "name": "Global Marketplace Fee, FBA and Unit-Economics Profit API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Estimate selling fees and landed costs, compare storefronts and solve for a target retail price with one API.",
+      "page": "https://marketplace-margin-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fmarketplace-margin-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/marketplace-margin-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/marketplace-margin-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "peppol-lookup-api",
+      "code": "P104",
+      "name": "Global Peppol and E-Invoice Participant Routing Validator API",
+      "family": "invoices-tax",
+      "price": "From US$19",
+      "description": "Deterministic Peppol participant ID, ISO 6523 ICD scheme (AU ABN, EU VAT, UK, SG, JP, NZ), SML DNS lookup hostname generator, and BIS Billing 3.0 routing QA API for B2B AP and AI agents.",
+      "page": "https://peppol-lookup-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fpeppol-lookup-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/peppol-lookup-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/peppol-lookup-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "pii-guard-api",
+      "code": "P151",
+      "name": "Global PII and Secret Redactor API",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Find contact details, financial identifiers, credentials and national IDs in text with 27 detectors. The service processes submitted text in memory.",
+      "page": "https://pii-guard-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fpii-guard-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/pii-guard-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/pii-guard-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "pricing-loc-api",
+      "code": "P135",
+      "name": "Global Pricing Localiser API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Localise prices, check cross-border margins and format currency with one REST and MCP API.",
+      "page": "https://pricing-loc-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fpricing-loc-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/pricing-loc-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/pricing-loc-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "ukca-ce-api",
+      "code": "P117",
+      "name": "Global Product Conformity (CE, UKCA, FCC, PSE, BIS, RCM) QA API",
+      "family": "change-tracking",
+      "price": "From US$19",
+      "description": "Deterministic electronics and consumer product conformity mark, Declaration of Conformity field checker, and regional directive mapper across EU, UK, US, Japan, India, and Australia.",
+      "page": "https://ukca-ce-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fukca-ce-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/ukca-ce-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/ukca-ce-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "sbom-qa-api",
+      "code": "P158",
+      "name": "Global SBOM and Supply-Chain Compliance Auditor",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Check SBOM licence policy, parse SPDX expressions, generate attribution notices and screen dependency names. Submitted documents stay in memory for the duration of the request.",
+      "page": "https://sbom-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fsbom-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/sbom-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/sbom-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "seo-schema-api",
+      "code": "P126",
+      "name": "Global Schema.org JSON-LD, OpenGraph, Hreflang and Rich-Result QA API + MCP",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Check page metadata, Schema.org JSON-LD, OpenGraph, X cards and international hreflang. Audit a public URL or paste HTML for a fetch-free check.",
+      "page": "https://seo-schema-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        },
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fseo-schema-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/seo-schema-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/seo-schema-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "carbon-calc-api",
+      "code": "P115",
+      "name": "Global Scope 3 Carbon, Freight, Travel and Cloud/AI Emissions Calculator API",
+      "family": "change-tracking",
+      "price": "From US$19",
+      "description": "Estimate freight, business travel, cloud and AI workloads, and supplier spend through one API or MCP connection.",
+      "page": "https://carbon-calc-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fcarbon-calc-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/carbon-calc-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/carbon-calc-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/policyworks-global-scope-3-carbon-freight-travel-a",
+          "status": "live",
+          "titleMustContain": "PolicyWorks Global Scope 3 Carbon, Freight, Travel and Cloud/AI Emissions Calculator",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "tax-calc-api",
+      "code": "P105",
+      "name": "Global VAT, GST, Reverse-Charge and Invoice Math API",
+      "family": "invoices-tax",
+      "price": "From US$19",
+      "description": "Check rates, assess reverse charge and calculate line totals for cross-border billing.",
+      "page": "https://tax-calc-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Ftax-calc-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/tax-calc-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/tax-calc-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/policyworks-global-vat-gst-reverse-charge-and-invo",
+          "status": "live",
+          "titleMustContain": "PolicyWorks Global VAT, GST, Reverse-Charge and Invoice Math",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "a11y-qa-api",
+      "code": "P163",
+      "name": "Global WCAG 2.2 Accessibility, Colour Contrast (WCAG + APCA) and ARIA HTML Auditor API + MCP",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Check WCAG 2.2 and ARIA markup, calculate WCAG and APCA contrast, and test your design tokens.",
+      "page": "https://a11y-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        },
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fa11y-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/a11y-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/a11y-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "graphql-qa-api",
+      "code": "P142",
+      "name": "GraphQL SDL Breaking-Change and Query Complexity Linter API",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Deterministic GraphQL schema diff and query complexity/depth analyser catching breaking field removals, nullability tightening, cyclic fragments, and DoS depth attacks.",
+      "page": "https://graphql-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fgraphql-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/graphql-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/graphql-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "health-contract-renewal-ledger",
+      "code": "P22",
+      "name": "Health Contract Renewal Ledger",
+      "family": "change-tracking",
+      "price": "US$79/mo",
+      "description": "Sample preview · 18 fictional lots modelled on UK OCDS and EU TED notices.",
+      "page": "https://health-contract-renewal-ledger.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "incoterms-api",
+      "code": "P112",
+      "name": "Incoterms 2020 and Commercial Invoice Pre-Flight QA",
+      "family": "invoices-tax",
+      "price": "From US$19",
+      "description": "Check Incoterms 2020, divide shipment costs and review commercial invoices with deterministic rules for nine trade corridors.",
+      "page": "https://incoterms-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fincoterms-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/incoterms-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/incoterms-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/policyworks-incoterms-2020-and-commercial-invoice",
+          "status": "live",
+          "titleMustContain": "PolicyWorks Incoterms 2020 and Commercial Invoice Pre-Flight QA",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "infrastructure-consent-radar",
+      "code": "P85",
+      "name": "Infrastructure Consent Radar",
+      "family": "change-tracking",
+      "price": "US$199/mo",
+      "description": "Track Australian EPBC referrals and US federal permitting milestones in one weekly feed.",
+      "page": "https://infrastructure-consent-radar.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "insider-buying-cluster-ledger",
+      "code": "P87",
+      "name": "Insider Buying and Form 4 Cluster Ledger",
+      "family": "change-tracking",
+      "price": "US$149/mo",
+      "description": "Auditable weekly US SEC EDGAR Form 4 open-market purchase and 14-day multi-insider cluster buy intelligence feed with Schedule 13D/13G cross-references.",
+      "page": "https://insider-buying-cluster-ledger.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "intercompany-fx-reconciler",
+      "code": "P97",
+      "name": "Intercompany Match and FX Reconciler",
+      "family": "platforms-partners",
+      "price": "US$199/mo",
+      "description": "Multi-entity bilateral balances and variance decomposition. Click any entity pair to filter the matched pairs table below.",
+      "page": "https://intercompany-fx-reconciler.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        }
+      }
+    },
+    {
+      "slug": "invoice-evidence-desk",
+      "code": "P32",
+      "name": "Invoice Evidence Desk",
+      "family": "invoices-tax",
+      "price": "From US$129",
+      "description": "Automated B2B checking and reporting tool for Invoice Evidence Desk, with clear rules, structured output and upfront pricing.",
+      "page": "https://invoice-evidence-desk.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "json-schema-diff-api",
+      "code": "P141",
+      "name": "JSON Schema and MCP Tool-Contract Breaking-Change Diff API",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Deterministic JSON Schema 2020-12 and MCP tools/list contract comparator flagging breaking type narrowings, new required fields, removed enum values, and schema drift.",
+      "page": "https://json-schema-diff-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fjson-schema-diff-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/json-schema-diff-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/json-schema-diff-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "k8s-policy-api",
+      "code": "P155",
+      "name": "Kubernetes YAML Security, RBAC and FinOps Policy Linter API",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Deterministic Kubernetes manifest linter auditing Pod Security Standards, privileged containers, missing resource limits, wildcard RBAC, and hostPath risks for CI/CD and DevOps agents.",
+      "page": "https://k8s-policy-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fk8s-policy-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/k8s-policy-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/k8s-policy-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "landed-cost-api",
+      "code": "P111",
+      "name": "Landed Cost API",
+      "family": "change-tracking",
+      "price": "From US$19",
+      "description": "Model customs duty, import tax and fees for e-commerce and commercial shipments.",
+      "page": "https://landed-cost-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Flanded-cost-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/landed-cost-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/landed-cost-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/policyworks-landed-cost",
+          "status": "live",
+          "titleMustContain": "PolicyWorks Landed Cost",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "lead-score-replay",
+      "code": "P36",
+      "name": "Lead Score Replay",
+      "family": "platforms-partners",
+      "price": "From US$199",
+      "description": "See who moves, which signals mattered, and whether the proposed rules are ready for your sales queue.",
+      "page": "https://lead-score-replay.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "doc-prep-api",
+      "code": "P146",
+      "name": "LLM Document Prep API",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Convert HTML to Markdown, extract tables, chunk documents for retrieval and screen for prompt-injection indicators. The Worker processes documents in memory.",
+      "page": "https://doc-prep-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fdoc-prep-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/doc-prep-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/doc-prep-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "locale-release-monitor",
+      "code": "P08",
+      "name": "Locale Release Monitor",
+      "family": "workflow-developer",
+      "price": "US$49/mo",
+      "description": "International storefront release QA that audits hreflang reciprocity, canonical alignment, indexability, untranslated fallback copy and currency drift across every regional.",
+      "page": "https://locale-release-monitor.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "market-margin-simulator",
+      "code": "P14",
+      "name": "Market Margin Simulator",
+      "family": "platforms-partners",
+      "price": "US$199/mo",
+      "description": "Cross-border pricing and landed-margin workbench for finance and merchandising teams: SKU-by-market contribution heatmaps, DDP versus DAP landed-cost waterfalls, and duty, import.",
+      "page": "https://market-margin-simulator.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "gtin-collision-api",
+      "code": "P120",
+      "name": "Marketplace Feed GTIN, EAN, UPC and ISBN Collision Auditor API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Batch marketplace catalogue auditor flagging invalid GS1 check digits, duplicate/conflicting GTIN-to-SKU mappings, restricted 02/04/20 prefixes, and Amazon/Shopify/Walmart feed errors.",
+      "page": "https://gtin-collision-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fgtin-collision-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/gtin-collision-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/gtin-collision-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "mcp-canary",
+      "code": "P149",
+      "name": "MCP Canary",
+      "family": "workflow-developer",
+      "price": "US$9/mo",
+      "description": "Check remote MCP servers for downtime and changes to their tool schemas.",
+      "page": "https://mcp-canary.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fmcp-canary/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/mcp-canary"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/mcp-canary",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "meddpicc-evidence-audit",
+      "code": "P67",
+      "name": "MEDDPICC Evidence Audit",
+      "family": "platforms-partners",
+      "price": "US$99/mo",
+      "description": "Automatically cross-check HubSpot deal fields against dated call notes, flag stale or conflicting claims, and surface stage-gated risk directly in the HubSpot Deal CRM Card via.",
+      "page": "https://meddpicc-evidence-audit.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "nexus-line",
+      "code": "P107",
+      "name": "Nexus Line",
+      "family": "invoices-tax",
+      "price": "From US$19",
+      "description": "Screen sales tax, VAT and GST thresholds across 89 jurisdictions. See what triggered the result and where to confirm your obligations.",
+      "page": "https://nexus-line.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fnexus-line/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/nexus-line"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/nexus-line",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/policyworks-nexus-line",
+          "status": "live",
+          "titleMustContain": "PolicyWorks Nexus Line",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "order-line-verify",
+      "code": "P72",
+      "name": "Order Line Verify",
+      "family": "platforms-partners",
+      "price": "US$129/mo",
+      "description": "Reconcile purchase orders, invoices and remittances against approved lines. See the dollar impact of exceptions before approval.",
+      "page": "https://order-line-verify.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        }
+      }
+    },
+    {
+      "slug": "packaging-epr-calculator",
+      "code": "P91",
+      "name": "Packaging EPR Calculator",
+      "family": "platforms-partners",
+      "price": "US$199/mo",
+      "description": "Multi-site SKU packaging lineage and UK pEPR / German VerpackG filing workbench for Shopify merchants: material weight breakdown, fulfilment site overrides, exception and spec drift.",
+      "page": "https://packaging-epr-calculator.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "pause-save-ledger",
+      "code": "P37",
+      "name": "Pause Save Ledger",
+      "family": "platforms-partners",
+      "price": "US$119/mo",
+      "description": "Subscription retention ledger that tracks accepted save offers (pause, skip, discount, swap) through paid renewal and repeat cancellation, with cohort views, a retention waterfall.",
+      "page": "https://pause-save-ledger.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "payroll-cost-api",
+      "code": "P134",
+      "name": "PolicyWorks Payroll Cost API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Estimate employer costs, compare hiring markets, screen contractor risk and budget for statutory exits across 15 jurisdictions.",
+      "page": "https://payroll-cost-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        },
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fpayroll-cost-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/payroll-cost-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/payroll-cost-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "prepay-cohort-lab",
+      "code": "P56",
+      "name": "Prepay Cohort Lab",
+      "family": "platforms-partners",
+      "price": "US$149/mo",
+      "description": "Prepay cohort contribution heatmap and sensitivity lab: prepay discount by uptake matrix across 3, 6 and 12 month terms, hurdle and break-even checks, and term comparison. US$149/mo.",
+      "page": "https://prepay-cohort-lab.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "price-parity-monitor",
+      "code": "P89",
+      "name": "Price Parity Monitor",
+      "family": "platforms-partners",
+      "price": "US$149/mo",
+      "description": "Shopify multi-currency price parity monitor: tracks cross-border parity drift and VAT stripping across EU and UK markets, flags arbitrage and MAP breaches, and runs a repricing.",
+      "page": "https://price-parity-monitor.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "privacy-evidence-clock",
+      "code": "P73",
+      "name": "Privacy Request Evidence Clock",
+      "family": "change-tracking",
+      "price": "US$149/mo",
+      "description": "Customer retains control of identity verification, legal holds, and deletion approval. Automated deletion is never executed.",
+      "page": "https://privacy-evidence-clock.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        }
+      }
+    },
+    {
+      "slug": "promo-margin-sentinel",
+      "code": "P53",
+      "name": "Promo Margin Sentinel",
+      "family": "platforms-partners",
+      "price": "US$129/mo",
+      "description": "Promo stack margin protection for Shopify stores: promo combination leaderboard, order margin waterfall, breached order and annualised leakage totals, and a pre-campaign what-if.",
+      "page": "https://promo-margin-sentinel.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "quote-margin-preflight",
+      "code": "P75",
+      "name": "Quote Margin Preflight",
+      "family": "platforms-partners",
+      "price": "US$119/mo",
+      "description": "Deterministic Outbound Proposal & SOW Margin Gate for Make, Zapier & n8n.",
+      "page": "https://quote-margin-preflight.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        }
+      }
+    },
+    {
+      "slug": "recovery-reconciliation",
+      "code": "P31",
+      "name": "Recovery Reconciliation",
+      "family": "platforms-partners",
+      "price": "US$149/mo",
+      "description": "Recovery Reconciliation Workbench Rules Sample data API US$149/mo Subscribe BILLING INTELLIGENCE Illustrative sample Recovery Attribution Workbench Reconcile failed invoices to cash.",
+      "page": "https://recovery-reconciliation.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "registry-evidence-pack",
+      "code": "P71",
+      "name": "Registry Evidence Pack",
+      "family": "change-tracking",
+      "price": "US$149/mo",
+      "description": "Subscribe - US$149/mo (opens Stripe checkout in a new tab).",
+      "page": "https://registry-evidence-pack.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "return-pattern-review",
+      "code": "P55",
+      "name": "Return Pattern Review",
+      "family": "platforms-partners",
+      "price": "US$179/mo",
+      "description": "Portal-agnostic cross-market return pattern workbench: net unrecoverable loss after inventory recovery, flagged review cases by severity, read-only with pseudonymous IDs and human.",
+      "page": "https://return-pattern-review.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "returns-law-api",
+      "code": "P118",
+      "name": "Returns Law API",
+      "family": "change-tracking",
+      "price": "From US$19/pack",
+      "description": "Evaluate return requests, audit policy wording, draft disclosures and compare consumer rights for cross-border e-commerce. Use JSON over HTTP or connect an MCP client.",
+      "page": "https://returns-law-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Freturns-law-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/returns-law-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/returns-law-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        },
+        "claude": {
+          "url": "https://claude.ai/directory/policyworks-returns-law",
+          "status": "live",
+          "titleMustContain": "PolicyWorks Returns Law",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "browser",
+          "reason": "verified with headless browser after 200 page without listing content, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "revrec-api",
+      "code": "P132",
+      "name": "RevRec API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Build monthly revenue schedules, prorate plan changes and reconcile MRR with exact minor-unit calculations.",
+      "page": "https://revrec-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Frevrec-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/revrec-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/revrec-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "saas-renewal-scanner",
+      "code": "P99",
+      "name": "SaaS Renewal and Shadow Spend Scanner",
+      "family": "platforms-partners",
+      "price": "US$99/mo",
+      "description": "Bars show days to the notice deadline. Overdue deadlines sit at day 0.",
+      "page": "https://saas-renewal-scanner.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        }
+      }
+    },
+    {
+      "slug": "service-credit-clock",
+      "code": "P49",
+      "name": "Service Credit Clock",
+      "family": "change-tracking",
+      "price": "US$149/mo",
+      "description": "Track vendor incidents, check service credit deadlines and assemble the evidence for a claim.",
+      "page": "https://service-credit-clock.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "sitemap-link-auditor",
+      "code": "P125",
+      "name": "Sitemap and Broken Link Checker for SEO Audits",
+      "family": "workflow-developer",
+      "price": "US$0.001/audit",
+      "description": "Audit XML sitemaps for broken links, redirect chains, missing titles and meta descriptions, noindex pages and canonical mismatches. US$0.001 per URL.",
+      "page": "https://apify.com/policyworks/sitemap-link-auditor",
+      "direct": false,
+      "listings": {
+        "apify": {
+          "url": "https://apify.com/policyworks/sitemap-link-auditor",
+          "status": "live",
+          "checkUrl": "https://api.apify.com/v2/acts/policyworks~sitemap-link-auditor",
+          "mustContain": [
+            "sitemap-link-auditor"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        }
+      }
+    },
+    {
+      "slug": "date-replay-api",
+      "code": "P137",
+      "name": "Spreadsheet and CSV Regional Date Ambiguity Replay API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Deterministic parser replaying ambiguous date strings against US (MM/DD), UK/EU/AU (DD/MM), and JP/ISO (YYYY/MM/DD) Excel and Google Sheets import rules to catch silent date flips.",
+      "page": "https://date-replay-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fdate-replay-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/date-replay-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/date-replay-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "state-breach-filing-ledger",
+      "code": "P83",
+      "name": "State Breach Filing Ledger",
+      "family": "change-tracking",
+      "price": "US$99/mo",
+      "description": "Weekly standardised US State Attorney General and SEC Form 8-K Item 1.05 data breach filing ledger with cross-jurisdiction reconciliation.",
+      "page": "https://state-breach-filing-ledger.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "supplier-cost-drift-board",
+      "code": "P39",
+      "name": "Supplier Cost Drift Board",
+      "family": "platforms-partners",
+      "price": "US$149/mo",
+      "description": "Tracks supplier cost increases, SKU margin erosion and repricing recovery plans: SKU drift board, row diffs, repricing simulator, and supplier feeds with quarantine. US$149/mo.",
+      "page": "https://supplier-cost-drift-board.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "supplier-identity-drift",
+      "code": "P27",
+      "name": "Supplier Identity Drift",
+      "family": "platforms-partners",
+      "price": "US$79/mo",
+      "description": "Payment change request Acme Supply Hold and verify Bank account •••• 5678 → •••• 4321 Contact domain acmesupply.com → acme - supply.",
+      "page": "https://supplier-identity-drift.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "n8n": {
+          "url": "https://www.npmjs.com/package/n8n-nodes-policyworks",
+          "status": "live",
+          "verify": "npm-registry",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "npm-registry",
+          "reason": "npm registry confirmed published package n8n-nodes-policyworks (latest 0.2.0); npm web page not used, it blocks bots"
+        }
+      }
+    },
+    {
+      "slug": "terraform-qa-api",
+      "code": "P156",
+      "name": "Terraform Plan and IaC Security, Tagging and Cost-Drift Linter API",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Deterministic Terraform plan JSON and HCL auditor checking public buckets, open 0.0.0.0/0 security groups, unencrypted volumes, missing mandatory FinOps tags, and destructive changes.",
+      "page": "https://terraform-qa-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fterraform-qa-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/terraform-qa-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/terraform-qa-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "theme-release-comparator",
+      "code": "P40",
+      "name": "Theme Release Comparator",
+      "family": "platforms-partners",
+      "price": "US$129/mo",
+      "description": "Compares candidate Shopify theme releases against live production across performance, layout, DOM and script budgets before publishing, with release evidence for theme QA. US$129/mo.",
+      "page": "https://theme-release-comparator.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "trade-validation-pack",
+      "code": "P10",
+      "name": "Trade Validation Pack",
+      "family": "change-tracking",
+      "price": "US$29/mo",
+      "description": "POLICYWORKS Live workbench Trade Validation Pack Run a shipment through customs preflight, check an invoice or test trade data before you connect it to Make or n8n.",
+      "page": "https://trade-validation-pack.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "trademark-domain-dispute-watch",
+      "code": "P86",
+      "name": "Trademark and Domain Dispute Watch",
+      "family": "change-tracking",
+      "price": "US$79/mo",
+      "description": "Explore the sample Read API documentation.",
+      "page": "https://trademark-domain-dispute-watch.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "treasury-policy-treaty-watch",
+      "code": "P84",
+      "name": "Treasury Policy and Treaty Watch",
+      "family": "change-tracking",
+      "price": "US$129/mo",
+      "description": "Weekly US and EU tax policy intelligence and US Treasury reference data.",
+      "page": "https://treasury-policy-treaty-watch.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "upgrade-experiment-ledger",
+      "code": "P33",
+      "name": "Upgrade Experiment Ledger",
+      "family": "platforms-partners",
+      "price": "US$199/mo",
+      "description": "PolicyWorks STRIPE EXPERIMENT INTELLIGENCE Cohorts Integrity Journey Board pack Review sandbox BILLING OPERATIONS / EXPERIMENT LEDGER.",
+      "page": "https://upgrade-experiment-ledger.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "us-grid-forecast-variance-brief",
+      "code": "P24",
+      "name": "US Grid Forecast Variance Brief",
+      "family": "change-tracking",
+      "price": "US$49/mo",
+      "description": "Weekly day-ahead demand forecast diagnostics for seven US electricity markets.",
+      "page": "https://us-grid-forecast-variance-brief.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "usage-support-risk-board",
+      "code": "P68",
+      "name": "Usage and Support Risk Board",
+      "family": "platforms-partners",
+      "price": "US$149/mo",
+      "description": "Combine product usage telemetry and support escalations into one explainable HubSpot Company CRM Card with stale-feed suppression, escalation replay, and read-only HubSpot OAuth.",
+      "page": "https://usage-support-risk-board.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "usage-rating-api",
+      "code": "P133",
+      "name": "Usage Rating API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Rate SaaS and AI usage, allocate credits and simulate pricing through REST or MCP.",
+      "page": "https://usage-rating-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fusage-rating-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/usage-rating-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/usage-rating-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "variant-choice-studio",
+      "code": "P38",
+      "name": "Variant Choice Studio",
+      "family": "platforms-partners",
+      "price": "US$79/mo",
+      "description": "Finds and fixes confusing product choices across a Shopify catalogue: option-matrix friction, dead variant combinations and conversion lift opportunities, with CSV and JSON exports.",
+      "page": "https://variant-choice-studio.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "vat-evidence-watch",
+      "code": "P06",
+      "name": "VAT Evidence Watch",
+      "family": "invoices-tax",
+      "price": "US$18.99/mo",
+      "description": "Review EU and UK VAT registrations, location signals and registry evidence from order data or CSV, with weekly Monday rechecks, an audit readiness dashboard, and accountant ledger.",
+      "page": "https://vat-evidence-watch.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "warehouse-split-cost",
+      "code": "P52",
+      "name": "Warehouse Split Cost",
+      "family": "platforms-partners",
+      "price": "US$199/mo",
+      "description": "Multi-node freight intelligence for Shopify stores: split leakage board, avoidable second-parcel tracking, order split audit and a rebalance simulator with ranked SKU transfer decisions.",
+      "page": "https://warehouse-split-cost.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "web-compliance-api",
+      "code": "P160",
+      "name": "Web Compliance Scanner API",
+      "family": "change-tracking",
+      "price": "From US$19",
+      "description": "Check security headers, consent and policy signals, and how AI and search crawlers are configured.",
+      "page": "https://web-compliance-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fweb-compliance-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/web-compliance-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/web-compliance-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "weekly-patch-priority-brief",
+      "code": "P78",
+      "name": "Weekly Patch Priority Brief",
+      "family": "change-tracking",
+      "price": "US$99/mo",
+      "description": "Prioritise patching with evidence from known exploitation, ransomware use and EPSS.",
+      "page": "https://weekly-patch-priority-brief.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "wholesale-exposure-board",
+      "code": "P51",
+      "name": "Wholesale Exposure Board",
+      "family": "platforms-partners",
+      "price": "US$149/mo",
+      "description": "Shopify Plus B2B net-terms credit control and overdue receivables queue: overdue invoice ageing, company exposure and credit utilisation, credit-hold preflight simulator, and audit.",
+      "page": "https://wholesale-exposure-board.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "workdays-api",
+      "code": "P136",
+      "name": "Workdays API",
+      "family": "platforms-partners",
+      "price": "From US$19",
+      "description": "Check public holidays and calculate T+1 or T+2 across 35 calendars from 2025 to 2028.",
+      "page": "https://workdays-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {
+        "postman": {
+          "url": "https://www.postman.com/steve-1f681740-3798372/policyworks-apis/collection/wvwy1ui/policyworks-rules-and-compliance-apis",
+          "status": "live",
+          "checkUrl": "https://www.postman.com/_api/collection/60972471-01d4276c-fc41-4d54-a646-9dba4dae3803",
+          "mustContain": [
+            "PolicyWorks"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "mcp-registry": {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/au.com.policyworks%2Fworkdays-api/versions/latest",
+          "status": "live",
+          "mustContain": [
+            "au.com.policyworks/workdays-api"
+          ],
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK, content checks passed"
+        },
+        "glama": {
+          "url": "https://glama.ai/mcp/connectors/au.com.policyworks/workdays-api",
+          "status": "live",
+          "verified": true,
+          "checkedAt": "2026-12-31T05:34:26.689Z",
+          "httpStatus": 200,
+          "method": "fetch",
+          "reason": "200 OK"
+        }
+      }
+    },
+    {
+      "slug": "workforce-expiry-vault",
+      "code": "P100",
+      "name": "Workforce Expiry Vault",
+      "family": "change-tracking",
+      "price": "US$149/mo",
+      "description": "Workforce Expiry Vault PolicyWorks | US$149/mo Project-Assignment Pre-Start Exception Queue.",
+      "page": "https://workforce-expiry-vault.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "gst-in-jp-api",
+      "code": null,
+      "name": "India GSTIN/HSN & Japan Qualified Invoice (T-Number) QA API",
+      "family": "invoices-tax",
+      "price": "From US$19",
+      "description": "Deterministic India GSTIN checksum, state code, CGST/SGST/IGST split and HSN length validator plus Japan Qualified Invoice T-Number check digit and 8%/10% tax QA.",
+      "page": "https://gst-in-jp-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "ca-uk-payroll-api",
+      "code": null,
+      "name": "Canada CRA, UK HMRC & US Payroll Deduction Sanity QA API",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Deterministic payroll calculation sanity checker for Canada CPP/EI and federal brackets, UK PAYE tax codes, NI categories and student loans, plus US FICA, Medicare and Additional Medicare.",
+      "page": "https://ca-uk-payroll-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    },
+    {
+      "slug": "xborder-customs-api",
+      "code": null,
+      "name": "Cross-Border Commercial Invoice & Customs Packing List QA API",
+      "family": "workflow-developer",
+      "price": "From US$19",
+      "description": "Deterministic China-to-US/EU/UK/AU/JP/CA/IN commercial invoice and packing list auditor checking HS6/8/10 format, Incoterms-freight alignment, net/gross weight consistency and de minimis flags.",
+      "page": "https://xborder-customs-api.steve-cc1.workers.dev/",
+      "direct": true,
+      "listings": {}
+    }
+  ]
+}

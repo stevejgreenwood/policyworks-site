@@ -1,0 +1,120 @@
+/* PolicyWorks availability: channel badges, product pages, Where to buy (31 Dec 2026).
+ * Builds on static/style.css. Palette and type are the existing design tokens. */
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Channel badges */
+.chan-badge {
+  --chan: var(--accent);
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  min-height: 38px; padding: 4px 14px 4px 5px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  color: var(--ink); font-family: var(--font-body); font-size: 15px; font-weight: 600;
+  line-height: 1.25; text-decoration: none; overflow-wrap: anywhere;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.chan-badge:hover { background: var(--tint); border-color: var(--chan); color: var(--ink); text-decoration: none; }
+.chan-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chan-badge--sm { min-height: 30px; padding: 2px 11px 2px 3px; gap: 6px; font-size: 13px; }
+.chan-badge--direct { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-hover); }
+.chan-badge--direct:hover { background: #D3EBE2; border-color: var(--accent-hover); color: var(--accent-hover); }
+.chan-badge--static { cursor: default; }
+.chan-badge--static:hover { background: var(--surface); border-color: var(--border-strong); }
+.chan-mark {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 28px; height: 28px; border-radius: 50%; background: var(--chan); color: #fff;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: -0.02em;
+  line-height: 1; white-space: nowrap;
+}
+.chan-badge--sm .chan-mark { width: 22px; height: 22px; font-size: 9px; }
+.chan-mark--lg { width: 40px; height: 40px; font-size: 13px; }
+
+.avail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; min-width: 0; }
+.avail-label {
+  width: 100%; font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+}
+.card-avail-link { margin: 0; font-size: 14.5px; }
+
+/* Product page */
+.crumbs {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 18px;
+  font-size: 14px; color: var(--muted);
+}
+.crumbs li + li::before { content: "/"; margin-right: 6px; color: var(--border-strong); }
+.crumbs a { color: var(--muted); }
+.product-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; }
+.product-code {
+  font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px;
+}
+.price-tag {
+  font-family: var(--font-mono); font-size: 18px; font-weight: 500; color: var(--ink);
+  margin: 18px 0 0; font-variant-numeric: tabular-nums;
+}
+.hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
+.avail-panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 28px; min-width: 0;
+}
+.avail-panel .avail-row { gap: 10px; }
+.avail-note { margin: 18px 0 0; font-size: 15px; color: var(--muted); }
+.avail-status { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
+.kv-block { margin: 0; }
+
+/* Where to buy */
+.hero-sub .prose { margin-bottom: 0; }
+.channel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.channel-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+}
+.channel-card:hover { border-color: var(--border-strong); }
+.channel-card.is-soon { background: var(--bg); border-style: dashed; }
+.channel-card h3 { margin: 0; }
+.channel-kind {
+  font-family: var(--font-mono); font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--muted);
+}
+.channel-card > p { margin: 0; font-size: 16px; color: var(--muted); }
+.channel-card details { margin: 0; }
+.channel-card summary {
+  cursor: pointer; font-weight: 600; color: var(--accent); font-size: 15px; padding: 4px 0;
+}
+.channel-card summary:hover { color: var(--accent-hover); }
+.channel-card summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.channel-links { font-size: 15px; margin: 0; }
+.soon {
+  font-family: var(--font-mono); font-size: 13px; color: var(--muted); background: var(--tint);
+  border-radius: 4px; padding: 6px 10px; align-self: flex-start; margin: 0;
+}
+.prod-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; }
+.prod-list li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  padding: 9px 0; border-top: 1px solid var(--border); font-size: 15.5px; min-width: 0;
+}
+.prod-list a { overflow-wrap: anywhere; }
+.direct-list {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 28px;
+}
+.direct-list li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  padding: 9px 0; border-top: 1px solid var(--border); font-size: 15.5px; min-width: 0;
+}
+.direct-list a { overflow-wrap: anywhere; }
+.checked-note { font-size: 14px; color: var(--muted); margin: 0 0 24px; }
+
+@media (max-width: 960px) {
+  .channel-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .avail-panel { padding: 20px; }
+  .chan-badge { font-size: 14px; }
+  .channel-card { padding: 20px; }
+  .direct-list { grid-template-columns: 1fr; }
+  .hero-links .btn, .btns .btn { width: 100%; }
+}
