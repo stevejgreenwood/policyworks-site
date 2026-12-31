@@ -281,6 +281,18 @@ p { margin: 0 0 16px; }
 }
 .card-link:hover { color: var(--accent-hover); text-decoration: underline; }
 
+.mcp-intro { margin: 0 0 18px; }
+.mcp-intro h2 { margin: 0 0 6px; font-size: 22px; }
+.mcp-intro p { margin: 0; color: var(--muted); }
+.glama-link-wrap { margin: -2px 0 0; }
+.glama-link {
+  color: var(--accent); font-size: 14px; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.glama-link:hover, .glama-link:focus-visible { color: var(--accent-hover); }
+.glama-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+
 /* Family cards */
 .family-count {
   font-family: var(--font-mono); font-size: 13px; color: var(--muted);
