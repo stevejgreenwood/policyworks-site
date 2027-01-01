@@ -1,13 +1,13 @@
 {
-  "runAt": "2026-12-31T23:37:53.051Z",
+  "runAt": "2027-01-01T06:55:03.069Z",
   "listingsInFile": 243,
   "checked": 238,
-  "verified": 230,
-  "shownOnSite": 232,
-  "failed": 8,
+  "verified": 217,
+  "shownOnSite": 219,
+  "failed": 21,
   "skippedNoUrl": 5,
   "browserChecked": 26,
-  "browserVerified": 18,
+  "browserVerified": 5,
   "autoPromoted": [],
   "byChannel": {
     "rapidapi": {
@@ -54,10 +54,89 @@
     },
     "claude": {
       "listings": 13,
-      "verified": 13,
-      "shownOnSite": 13,
+      "verified": 0,
+      "shownOnSite": 0,
       "browserChecked": 13,
-      "failures": []
+      "failures": [
+        {
+          "product": "P101",
+          "url": "https://claude.ai/directory/ato-tax-invoice-checker",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"ATO Tax Invoice Checker\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P103",
+          "url": "https://claude.ai/directory/peppol-e-invoice-validator",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"Peppol E-Invoice Validator\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P119",
+          "url": "https://claude.ai/directory/policyworks-feed-qa",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"PolicyWorks Feed QA\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P106",
+          "url": "https://claude.ai/directory/policyworks-global-business-tax-id-and-company-reg",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"PolicyWorks Global Business Tax ID and Company Registration Validator\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P121",
+          "url": "https://claude.ai/directory/policyworks-global-gs1-retail-barcode-and-packagin",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"PolicyWorks Global GS1, Retail Barcode and Packaging Label QA\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P110",
+          "url": "https://claude.ai/directory/policyworks-global-hs-code",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"PolicyWorks Global HS Code\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P102",
+          "url": "https://claude.ai/directory/policyworks-global-invoice-checker",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"PolicyWorks Global Invoice Checker\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P115",
+          "url": "https://claude.ai/directory/policyworks-global-scope-3-carbon-freight-travel-a",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"PolicyWorks Global Scope 3 Carbon, Freight, Travel and Cloud/AI Emissions Calculator\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P105",
+          "url": "https://claude.ai/directory/policyworks-global-vat-gst-reverse-charge-and-invo",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"PolicyWorks Global VAT, GST, Reverse-Charge and Invoice Math\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P112",
+          "url": "https://claude.ai/directory/policyworks-incoterms-2020-and-commercial-invoice",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"PolicyWorks Incoterms 2020 and Commercial Invoice Pre-Flight QA\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P111",
+          "url": "https://claude.ai/directory/policyworks-landed-cost",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"PolicyWorks Landed Cost\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P107",
+          "url": "https://claude.ai/directory/policyworks-nexus-line",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"PolicyWorks Nexus Line\"; title check failed: title is \"Claude\" (headless browser)"
+        },
+        {
+          "product": "P118",
+          "url": "https://claude.ai/directory/policyworks-returns-law",
+          "httpStatus": 200,
+          "reason": "title check failed: title \"Claude\" does not contain \"PolicyWorks Returns Law\"; title check failed: title is \"Claude\" (headless browser)"
+        }
+      ]
     },
     "cursor-directory": {
       "listings": 3,
@@ -131,8 +210,8 @@
         {
           "product": "P103",
           "url": "https://alternativeto.net/software/policyworks-peppol-e-invoice-validator/about/",
-          "httpStatus": 404,
-          "reason": "404 not found on rendered page, not a pass"
+          "httpStatus": 403,
+          "reason": "403 bot challenge (Cloudflare) still shown after headless browser wait, could not verify"
         }
       ]
     },
