@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>PolicyWorks | Software for rules and regulations</title>
   <meta name="description" content="PolicyWorks builds B2B software that helps businesses check data against rules, track policy changes and connect systems worldwide.">
   <link rel="canonical" href="https://policyworks.com.au/">
-  <link rel="stylesheet" href="/static/style.css?v=20261230">
+  <link rel="stylesheet" href="/static/style.css?v=20270102-global">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PolicyWorks">
@@ -53,27 +53,27 @@
       <div class="rule-card-bar">
         <span>Deterministic check</span>
         <div class="rule-tabs" role="tablist" aria-label="Rule check examples">
-          <button type="button" class="rule-tab" role="tab" aria-selected="true" data-ex="invoice">Tax invoice</button>
-          <button type="button" class="rule-tab" role="tab" aria-selected="false" data-ex="peppol">Peppol XML</button>
+          <button type="button" class="rule-tab" role="tab" aria-selected="true" data-ex="peppol">Peppol XML</button>
+          <button type="button" class="rule-tab" role="tab" aria-selected="false" data-ex="invoice">Tax invoice</button>
           <button type="button" class="rule-tab" role="tab" aria-selected="false" data-ex="sanctions">Sanctions diff</button>
         </div>
       </div>
       <div class="rule-body" id="rule-demo">
         <div class="rule-step">
           <div class="rule-label">1. Input data</div>
-          <div class="rule-code" id="rd-in">total: 1180.00 AUD | gst: 107.27 | abn: 62 634 377 987 | buyer_abn: missing</div>
+          <div class="rule-code" id="rd-in">profile: PINT AE / EN 16931 | doc: UBL 2.1 XML | tax_category: S | vat_rate: 5%</div>
         </div>
         <div class="rule-step">
           <div class="rule-label">2. Rule applied</div>
-          <div class="rule-code" id="rd-rule">ATO GST Tax Invoice Rule (&gt;= $1,000): buyer identity or ABN required on invoice</div>
+          <div class="rule-code" id="rd-rule">Peppol BIS &amp; country profile validation: mandatory fields, totals and schematron rules</div>
         </div>
         <div class="rule-step is-pass">
           <div class="rule-label">3. Result and fix</div>
-          <div class="rule-code" id="rd-out">FLAG: Missing buyer ABN on invoice over $1,000. Add buyer identity before issue.</div>
+          <div class="rule-code" id="rd-out">PASS: 0 blocking errors. Ready for Peppol network and ERP release.</div>
         </div>
         <div class="rule-result">
-          <span class="status-pill" id="rd-tool">ATO Tax Invoice Checker</span>
-          <a class="card-link" id="rd-link" href="https://ato-invoice.policyworks.com.au/" target="_blank" rel="noopener">Open tool &rarr;</a>
+          <span class="status-pill" id="rd-tool">Global Peppol E-Invoice API</span>
+          <a class="card-link" id="rd-link" href="https://peppol.policyworks.com.au/" target="_blank" rel="noopener">Open tool &rarr;</a>
         </div>
       </div>
     </div>
@@ -101,6 +101,7 @@
       <article class="card">
   <div class="card-meta">
     <span class="badge badge-invoices">Invoices and tax</span>
+    <span class="badge badge-region">Australia</span>
     <span class="badge-channel">Direct Stripe</span>
   </div>
   <h3>ATO Tax Invoice Checker API</h3>
@@ -125,6 +126,7 @@
 <article class="card">
   <div class="card-meta">
     <span class="badge badge-invoices">Invoices and tax</span>
+    <span class="badge badge-region">UAE</span>
     <span class="badge-channel">Direct Stripe</span>
   </div>
   <h3>UAE PINT AE E-Invoice Validator</h3>
@@ -137,6 +139,7 @@
 <article class="card">
   <div class="card-meta">
     <span class="badge badge-invoices">Invoices and tax</span>
+    <span class="badge badge-region">Germany</span>
     <span class="badge-channel">Direct Stripe</span>
   </div>
   <h3>Germany 2027 E-Invoice Validator (XRechnung &amp; ZUGFeRD)</h3>
@@ -211,14 +214,14 @@
       <article class="card">
   <div class="card-meta">
     <span class="badge badge-invoices">Invoices and tax</span>
-    <span class="family-count">15 tools</span>
+    <span class="family-count">16 tools</span>
   </div>
   <h3>Invoices and tax</h3>
-  <p class="card-desc">Check GST invoices, Peppol e-invoices, VAT evidence and tax IDs against country rules before you send or lodge.</p>
-  <ul class="family-examples"><li>ATO Tax Invoice Checker API</li><li>UAE PINT AE E-Invoice Validator</li><li>Germany 2027 E-Invoice Validator</li></ul>
+  <p class="card-desc">Check tax invoices, Peppol e-invoices, VAT evidence and tax IDs against country rules before you send or lodge.</p>
+  <ul class="family-examples"><li>Global Invoice Checker API</li><li>UAE PINT AE E-Invoice Validator</li><li>Germany 2027 E-Invoice Validator</li></ul>
   <div class="card-foot">
     <span class="small muted">Upfront pricing</span>
-    <a class="card-link" href="/products/?family=invoices-tax">Browse 15 tools &rarr;</a>
+    <a class="card-link" href="/products/?family=invoices-tax">Browse 16 tools &rarr;</a>
   </div>
 </article><article class="card">
   <div class="card-meta">
@@ -247,14 +250,14 @@
 </article><article class="card">
   <div class="card-meta">
     <span class="badge badge-workflow">Workflow apps and developer tools</span>
-    <span class="family-count">25 tools</span>
+    <span class="family-count">27 tools</span>
   </div>
   <h3>Workflow apps and developer tools</h3>
   <p class="card-desc">Run automated security checks, AI guardrails, data extraction and workflow integrations across your existing stack.</p>
-  <ul class="family-examples"><li>Clean Page Extractor</li><li>AusGeo Crosswalk</li><li>Sitemap and Broken Link Checker</li></ul>
+  <ul class="family-examples"><li>Clean Page Extractor</li><li>Global Address QA API</li><li>Sitemap and Broken Link Checker</li></ul>
   <div class="card-foot">
     <span class="small muted">Upfront pricing</span>
-    <a class="card-link" href="/products/?family=workflow-developer">Browse 25 tools &rarr;</a>
+    <a class="card-link" href="/products/?family=workflow-developer">Browse 27 tools &rarr;</a>
   </div>
 </article>
     </div>
@@ -267,7 +270,7 @@
       <span class="eyebrow">Why PolicyWorks</span>
       <h2>Every business works within rules and regulations</h2>
       <p>Government sets rules and regulations on tax, invoicing, trade and tenders. Online platforms set rules on fees and product listings. Partners set rules through contracts and the way their systems share data. And every business has its own internal rules too.</p>
-      <p>Keeping up with all of it takes time and money, and mistakes can be costly. That is where PolicyWorks comes in. Our tools check invoices before they go to the ATO or a customer, make sure e-invoices meet the rules in each country, test product feeds and API data against what platforms and partners expect, and pick up fees a marketplace may have overcharged you. They also keep watch on sanctions lists, government tenders, clinical trials and security updates, so you hear about changes as soon as they happen. Our workflow apps then connect all of this to the systems you already use, such as Shopify, HubSpot, Zapier, Make and n8n.</p>
+      <p>Keeping up with all of it takes time and money, and mistakes can be costly. That is where PolicyWorks comes in. Our tools check invoices before they go to a tax authority or a customer, make sure e-invoices meet the rules in each country, test product feeds and API data against what platforms and partners expect, and pick up fees a marketplace may have overcharged you. They also keep watch on sanctions lists, government tenders, clinical trials and security updates, so you hear about changes as soon as they happen. Our workflow apps then connect all of this to the systems you already use, such as Shopify, HubSpot, Zapier, Make and n8n.</p>
       <p>Each tool does one job well. Each one is clearly documented and shows its price before you buy, so you know exactly what you are getting. PolicyWorks is an independent software company serving businesses around the world, and our approach draws on years of policy and economic development advisory.</p>
     </div>
     <div class="card" style="padding:28px;">
@@ -318,7 +321,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p style="margin:0 0 6px;">PolicyWorks Pty Ltd is an independent private company and is not affiliated with, endorsed by or acting on behalf of the Australian Taxation Office, any government agency, regulator or platform.</p>
+      <p style="margin:0 0 6px;">PolicyWorks Pty Ltd is an independent private company and is not affiliated with, endorsed by or acting on behalf of any government agency, tax authority, regulator or platform.</p>
       <p style="margin:0;">Information on this website is general in nature and is not legal, tax or financial advice. PolicyWorks software and services are supplied for business use only.</p>
     </div>
   </div>
@@ -327,11 +330,11 @@
 (function(){
   var examples = {
     invoice: {
-      in: "total: 1180.00 AUD | gst: 107.27 | abn: 62 634 377 987 | buyer_abn: missing",
-      rule: "ATO GST Tax Invoice Rule (>= $1,000): buyer identity or ABN required on invoice",
-      out: "FLAG: Missing buyer ABN on invoice over $1,000. Add buyer identity before issue.",
-      tool: "ATO Tax Invoice Checker",
-      link: "https://ato-invoice.policyworks.com.au/"
+      in: "currency: EUR | tax: VAT 19% | buyer_tax_id: missing | total: 1180.00",
+      rule: "Tax invoice rule: buyer identity or tax ID required before the invoice is issued",
+      out: "FLAG: Missing buyer tax ID. Add buyer identity before issue.",
+      tool: "Global Invoice Checker",
+      link: "https://global-invoice-checker.steve-cc1.workers.dev/"
     },
     peppol: {
       in: "profile: PINT AE / EN 16931 | doc: UBL 2.1 XML | tax_category: S | vat_rate: 5%",
